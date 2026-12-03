@@ -2,13 +2,26 @@
 
 A self-contained basketball typing arcade game. Type NBA teams, players, moves, venues, and basketball moments to shoot. Each run lasts 45 seconds. The game avoids repeating prompts until you have worked through the full word bank.
 
-## Play
+## How to play
 
-Open `index.html` in a modern browser. Press **Step on Court**, then type the displayed prompt. Fast, mistake-free words earn three points; other completed words earn two. Enter a nickname to tag your local scores and online duel.
+1. Select a nickname if you want it shown on your local score history or in an online duel.
+2. Press **Step on Court** to begin a 45-second run.
+3. Type the basketball prompt shown in the letter tiles. Spaces are part of prompts; apostrophes can be typed with the regular apostrophe key. Correct letters light up as you type.
+4. Finish the prompt to shoot automatically. You do not need to press Enter. Press **Backspace** to fix a typo.
+5. Keep going until the buzzer. The player jumps and shoots on each completed word; each ball travels to the hoop and returns to the player's hand.
 
-At the buzzer, the final card shows points, completed words, swishes, best streak, active typing WPM, and your personal best. Recent runs are saved in this browser with `localStorage`, so they stay on this device and browser profile.
+### Scoring and stats
 
-WPM uses the conventional five characters per word. Its clock starts on the first character of each prompt and stops on the last; time between prompts does not count.
+- A fast, typo-free word earns **3 points** and a swish. Other completed words earn **2 points**.
+- The top bar shows points, time, streak, and WPM. WPM uses the standard five characters per word. Its timer starts with the first character of a prompt and stops when the last character is entered, so pauses between prompts do not count.
+- The final score screen shows points, words completed, swishes, best streak, active WPM, and personal best. Choose **Restart Game** to start another run, or **Menu** to return to the opening screen.
+- Prompts come from the basketball word bank and do not repeat until the full bank has been used.
+
+### Sound, music, and saved runs
+
+- Use **SFX** to toggle sound effects and **Music** to toggle the included soundtrack.
+- Recent runs and your personal best are saved in this browser on this device. They do not sync to other devices.
+- Select **Help** in the game controls to open this guide.
 
 ## Music
 

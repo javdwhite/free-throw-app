@@ -875,6 +875,11 @@
         background: #fffdf7;
         transform: translateY(-1px);
       }
+      .help-link {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
       .btn.primary {
         border-color: #d65f3a;
         background: #d65f3a;
@@ -1096,6 +1101,14 @@
         <div class="bottom">
           <div class="status" id="status">Type a word to take your first shot.</div>
           <div class="actions">
+            <a
+              class="btn help-link"
+              href="https://github.com/javdwhite/free-throw-app#how-to-play"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open the Swish Street how-to-play guide"
+              >HELP ?</a
+            >
             <button class="btn" id="sound" aria-pressed="true">SFX ON ♪</button
             ><button class="btn" id="music" aria-pressed="false">MUSIC OFF ♫</button
             ><button class="btn" id="reset">MENU ↶</button>
