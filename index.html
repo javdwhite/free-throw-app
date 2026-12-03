@@ -1,77 +1,1781 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10271f"><meta name="description" content="Type basketball words, sink shots, and challenge a friend in Swish Street.">
-<title>Swish Street — Type & Shoot</title>
-<style>
-:root{color-scheme:dark;--ink:#f4f0df;--muted:#a3b2a5;--lime:#c9f36a;--orange:#ff8955;--line:rgba(242,240,221,.13)}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#274839 0,#10271f 56%,#0b1b16 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:22px;overflow-x:hidden}button,input{font:inherit}.shell{width:min(1040px,100%)}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.brand{display:flex;gap:11px;align-items:center;font-weight:900;letter-spacing:.11em;font-size:13px}.brandmark{width:37px;height:37px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:#193125;font-size:21px;box-shadow:0 5px 25px #c9f36a33}.tag{color:var(--muted);font-size:11px;letter-spacing:.17em;text-transform:uppercase}.game{border:1px solid var(--line);border-radius:24px;background:#10271fd9;overflow:hidden;box-shadow:0 30px 100px #0005}.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:19px 24px;border-bottom:1px solid var(--line)}.team{font-size:11px;letter-spacing:.15em;color:var(--muted);font-weight:800}.team.right{text-align:right}.scoreboard{display:flex;align-items:center;gap:clamp(6px,1.8vw,19px)}.metric{text-align:center;min-width:70px}.metric small{display:block;color:var(--muted);font-weight:800;font-size:9px;letter-spacing:.16em;margin-bottom:3px}.metric strong{font-size:24px;font-variant-numeric:tabular-nums}.divider{height:35px;width:1px;background:var(--line)}.court-wrap{position:relative;padding:15px 20px 0;background:linear-gradient(#19372c,#17342a)}canvas{display:block;width:100%;height:auto;aspect-ratio:920/440;border-radius:16px;background:#d79a61}.court-label{position:absolute;top:27px;left:35px;color:#fff1d7;background:#452d2480;border:1px solid #fff4;padding:7px 10px;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:.16em}.type-panel{padding:18px 24px 20px;background:#122920;border-top:1px solid #ffffff12}.word-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.14em}.word-row strong{color:var(--lime);letter-spacing:.1em}.word-count{font-variant-numeric:tabular-nums}.prompt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0 auto 15px;min-height:51px;align-items:center;font-size:clamp(20px,4vw,38px);line-height:1;font-weight:950;letter-spacing:.1em;text-transform:uppercase}.prompt .letter{display:flex;align-items:center;justify-content:center;line-height:1;min-width:clamp(27px,4vw,42px);height:48px;padding:0 5px;border-radius:9px;color:#75877b;background:#ffffff08;border:1px solid #ffffff10;transition:transform .12s,background .12s,color .12s}.prompt .letter.done{color:#183026;background:var(--lime);border-color:var(--lime);box-shadow:0 5px 18px #c9f36a22}.prompt .letter.next{color:#f4f0df;border-color:#c9f36a65}.type-input{display:block;width:min(470px,100%);height:54px;margin:0 auto;border:1px solid #ffffff22;border-radius:13px;background:#0b1b16;color:#f4f0df;text-align:center;font-size:18px;font-weight:700;letter-spacing:.09em;outline:none;transition:border-color .15s,box-shadow .15s}.type-input::placeholder{color:#789083;font-size:12px;letter-spacing:.05em}.type-input:focus{border-color:#c9f36a99;box-shadow:0 0 0 3px #c9f36a18}.type-input.error{border-color:#ff8955;box-shadow:0 0 0 3px #ff895533;animation:nudge .18s linear 2}@keyframes nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.type-help{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:12px;color:#91a397;font-size:10px}.type-help b{color:#e1e8db}.bottom{display:flex;align-items:center;justify-content:space-between;padding:14px 23px 17px;gap:12px}.status{font-size:12px;color:var(--muted)}.status b{color:var(--lime)}.actions{display:flex;gap:9px}.btn{border:1px solid var(--line);color:var(--ink);background:#ffffff0a;padding:10px 15px;border-radius:11px;font-weight:800;font-size:11px;letter-spacing:.06em;cursor:pointer;transition:.16s}.btn:hover{background:#ffffff16;transform:translateY(-1px)}.btn.primary{background:var(--lime);border-color:var(--lime);color:#15271e}.btn.primary:hover{background:#dbff89}.modal{position:absolute;inset:15px 20px 0;display:grid;place-items:center;background:#0b1b168c;border-radius:16px;backdrop-filter:blur(4px);transition:opacity .2s;z-index:2}.modal.off{opacity:0;pointer-events:none}.card{text-align:center;width:min(500px,94%);max-height:95%;overflow:auto;padding:24px;border:1px solid #ffffff24;border-radius:20px;background:#11281fee;box-shadow:0 20px 65px #0006}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--lime);font-weight:900}.card h1{font-size:clamp(35px,7vw,54px);line-height:.97;letter-spacing:-.06em;margin:12px 0}.card p{font-size:13px;line-height:1.6;color:#aebcaf;margin:12px 0 21px}.card .primary{padding:13px 22px;font-size:12px}.profile{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}.profile input,.room-row input{min-width:0;border:1px solid #ffffff22;border-radius:9px;background:#0b1b16;color:var(--ink);padding:9px 11px;font-size:12px;outline:none}.profile input{width:180px}.room-tools{border-top:1px solid #ffffff16;margin-top:12px;padding-top:12px}.room-row{display:flex;justify-content:center;gap:7px;margin:7px 0;flex-wrap:wrap}.room-row input{width:180px}.small{font-size:9px;padding:8px 10px}.history{margin-top:13px;text-align:left;font-size:10px;color:#aebcaf}.history strong{color:var(--lime)}.history ol{margin:5px 0 0;padding-left:22px;max-height:68px;overflow:auto}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.result{padding:9px 5px;border-radius:10px;background:#ffffff0a}.result b{display:block;color:var(--lime);font-size:19px}.result small{font-size:8px;letter-spacing:.1em;color:var(--muted)}.opponent{display:none;color:#dce7d5;font-size:11px;margin-top:8px}.opponent.show{display:block}.online-score{display:none;text-align:center;padding:7px 12px;color:#dce7d5;font-size:10px;letter-spacing:.1em;background:#0d211a}.online-score.show{display:block}.profile{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}.profile input,.room-row input{min-width:0;border:1px solid #ffffff22;border-radius:9px;background:#0b1b16;color:var(--ink);padding:9px 11px;font-size:12px;outline:none}.profile input{width:180px}.room-tools{border-top:1px solid #ffffff16;margin-top:12px;padding-top:12px}.room-row{display:flex;justify-content:center;gap:7px;margin:7px 0;flex-wrap:wrap}.room-row input{width:180px}.small{font-size:9px;padding:8px 10px}.history{margin-top:13px;text-align:left;font-size:10px;color:#aebcaf}.history strong{color:var(--lime)}.history ol{margin:5px 0 0;padding-left:22px;max-height:68px;overflow:auto}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.result{padding:9px 5px;border-radius:10px;background:#ffffff0a}.result b{display:block;color:var(--lime);font-size:19px}.result small{font-size:8px;letter-spacing:.1em;color:var(--muted)}.opponent{display:none;color:#dce7d5;font-size:11px;margin-top:8px}.opponent.show{display:block}.profile{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}.profile input,.room-row input{min-width:0;border:1px solid #ffffff22;border-radius:9px;background:#0b1b16;color:var(--ink);padding:9px 11px;font-size:12px;outline:none}.profile input{width:180px}.room-tools{border-top:1px solid #ffffff16;margin-top:12px;padding-top:12px}.room-row{display:flex;justify-content:center;gap:7px;margin:7px 0;flex-wrap:wrap}.room-row input{width:180px}.small{font-size:9px;padding:8px 10px}.history{margin-top:13px;text-align:left;font-size:10px;color:#aebcaf}.history strong{color:var(--lime)}.history ol{margin:5px 0 0;padding-left:22px;max-height:68px;overflow:auto}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.result{padding:9px 5px;border-radius:10px;background:#ffffff0a}.result b{display:block;color:var(--lime);font-size:19px}.result small{font-size:8px;letter-spacing:.1em;color:var(--muted)}.opponent{display:none;color:#dce7d5;font-size:11px;margin-top:8px}.opponent.show{display:block}.footer{text-align:center;margin-top:13px;color:#70877a;font-size:10px;letter-spacing:.12em}
-@media(max-width:620px){body{padding:12px}.topbar{padding:14px 12px;grid-template-columns:1fr}.team{display:none}.scoreboard{justify-content:center}.team{font-size:8px}.scoreboard{gap:9px}.metric{min-width:49px}.metric strong{font-size:20px}.court-wrap{padding:10px 9px 0}.court-label{top:17px;left:20px;font-size:8px}.type-panel{padding:14px 12px 16px}.prompt{min-height:42px}.prompt .letter{height:34px;min-width:clamp(14px,4vw,20px);padding:0 3px;border-radius:7px}.type-input{height:48px}.bottom{padding:11px 13px 14px}.status{font-size:10px}.btn{padding:9px 10px;font-size:9px}.type-help{gap:6px 13px;font-size:9px}.modal{inset:10px 9px 0}.tag{font-size:8px}}
-</style>
-</head>
-<body>
-<main class="shell">
-<header><div class="brand"><div class="brandmark">↗</div><div>SWISH STREET<div class="tag">Neighborhood shooting club</div></div></div><div class="tag">TYPE &nbsp;·&nbsp; RELEASE &nbsp;·&nbsp; SWISH</div></header>
-<section class="game" aria-label="Swish Street typing basketball game">
-<div class="topbar"><div class="team">HOME <span style="color:var(--lime)">·</span> PLAYER</div><div class="scoreboard"><div class="metric"><small>POINTS</small><strong id="score">00</strong></div><div class="divider"></div><div class="metric"><small>TIME</small><strong id="time">45</strong></div><div class="divider"></div><div class="metric"><small>STREAK</small><strong id="streak">0×</strong></div><div class="divider"></div><div class="metric"><small>WPM</small><strong id="wpm">0</strong></div></div><div class="team right">VISITORS <span style="color:var(--orange)">·</span> RIM</div></div>
-<div class="online-score" id="liveOpponent"></div><div class="court-wrap"><canvas id="court" width="920" height="440" aria-label="A basketball court. Every correctly typed word sends a ball through the hoop."></canvas><div class="court-label">CITY GYM &nbsp;·&nbsp; OPEN RUN</div><div class="modal" id="modal"><div class="card"><div class="eyebrow" id="eyebrow">ONE COURT. FORTY-FIVE SECONDS.</div><h1 id="title">TYPE IT.<br>SWISH IT.</h1><p id="copy">NBA legends, teams, moves, and moments. Prompts do not repeat until the full word bank has been used. Quick, typo-free words get the clean swish bonus.</p><label class="profile"><span class="tag">NICKNAME</span><input id="nickname" maxlength="16" autocomplete="nickname" placeholder="Court name"></label><div id="resultStats"></div><button class="btn primary" id="start">STEP ON COURT&nbsp; ↗</button><div class="room-tools"><div class="tag">ONLINE DUEL · TWO PLAYERS</div><div class="room-row"><button class="btn small" id="hostRoom">CREATE ROOM</button><input id="roomCode" placeholder="Friend’s room code" aria-label="Friend’s room code"><button class="btn small" id="joinRoom">JOIN</button></div><div class="room-row" id="inviteRow" hidden><input id="inviteLink" readonly aria-label="Invite link"><button class="btn small" id="copyInvite">COPY INVITE</button></div><div class="opponent" id="opponent">Waiting for opponent…</div></div><div class="history" id="history"></div></div></div></div>
-<div class="type-panel"><div class="word-row"><span>NEXT PLAY &nbsp; <strong>TYPE THE WORD</strong></span><span class="word-count"><span id="wordNo">01</span> &nbsp;·&nbsp; <span id="shots">0</span> SHOTS</span></div><div class="prompt" id="prompt" aria-live="polite"></div><input class="type-input" id="typeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the word to shoot…" aria-label="Type the basketball word shown above to take a shot" disabled><div class="type-help"><span><b>Correct word</b> → automatic shot</span><span><b>Fast + typo-free</b> → 3-point swish</span><span><b>Backspace</b> to fix a typo</span></div></div>
-<div class="bottom"><div class="status" id="status">Type a word to take your first shot.</div><div class="actions"><button class="btn" id="sound" aria-pressed="true">SFX ON ♪</button><button class="btn" id="music" aria-pressed="false">MUSIC OFF ♫</button><button class="btn" id="reset">MENU ↶</button></div></div></section>
-<div class="footer">MADE FOR THE LOVE OF THE GAME &nbsp; ✳ &nbsp; MUSIC WORKS OFFLINE · DUELS NEED INTERNET</div></main>
-<audio id="track" src="funked-up.mp3" loop preload="none"></audio>
-<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
-<script>
-(()=>{'use strict';
-const canvas=document.querySelector('#court'),ctx=canvas.getContext('2d'),$=s=>document.querySelector(s),input=$('#typeInput'),track=$('#track');
-const W=920,H=440,floor=365,gravity=1250,start={x:178,y:322},rim={left:686,right:770,y:190,boardX:792};
-const words=[
-'Atlanta Hawks','Boston Celtics','Brooklyn Nets','Charlotte Hornets','Chicago Bulls','Cleveland Cavaliers','Dallas Mavericks','Denver Nuggets','Detroit Pistons','Golden State Warriors','Houston Rockets','Indiana Pacers','LA Clippers','Los Angeles Lakers','Memphis Grizzlies','Miami Heat','Milwaukee Bucks','Minnesota Timberwolves','New Orleans Pelicans','New York Knicks','Oklahoma City Thunder','Orlando Magic','Philadelphia 76ers','Phoenix Suns','Portland Trail Blazers','Sacramento Kings','San Antonio Spurs','Toronto Raptors','Utah Jazz','Washington Wizards',
-'Michael Jordan','LeBron James','Kobe Bryant','Stephen Curry','Magic Johnson','Larry Bird','Shaquille O’Neal','Tim Duncan','Hakeem Olajuwon','Kareem Abdul Jabbar','Bill Russell','Wilt Chamberlain','Oscar Robertson','Julius Erving','Dirk Nowitzki','Kevin Durant','Giannis Antetokounmpo','Nikola Jokic','Luka Doncic','Anthony Edwards','A’ja Wilson','Diana Taurasi','Sue Bird','Candace Parker','Maya Moore','Caitlin Clark','Allen Iverson','Charles Barkley','Scottie Pippen','Dwyane Wade','Chris Paul','James Harden','Kawhi Leonard','Jayson Tatum','Joel Embiid','Kevin Garnett','Dennis Rodman','John Stockton','Isiah Thomas','Vince Carter','Tracy McGrady','Reggie Miller','David Robinson','Patrick Ewing','Moses Malone','Klay Thompson','Draymond Green','Ja Morant','Shai Gilgeous Alexander','Jalen Brunson','Victor Wembanyama','Kyrie Irving','Anthony Davis','Jimmy Butler','Damian Lillard','Paul George','Russell Westbrook','Carmelo Anthony','Yao Ming','Pau Gasol','Tony Parker','Manu Ginobili','Dikembe Mutombo','Grant Hill','Dominique Wilkins','Penny Hardaway','George Gervin','Pete Maravich','Elgin Baylor','Jerry West','Bob Cousy','Walt Frazier','Bill Walton','Nate Archibald','Earl Monroe','Rick Barry','Dave Cowens','George Mikan','Dolph Schayes','Naismith Hall of Fame',
-'slam dunk','jump shot','three pointer','free throw','chase down block','alley oop','pick and roll','fast break','full court press','crossover dribble','behind the back','step back jumper','fadeaway shot','bank shot','no look pass','bounce pass','chest pass','entry pass','offensive rebound','defensive rebound','put back','and one','buzzer beater','shot clock','paint points','corner three','baseline drive','euro step','post up','triple double','double double','sixth player','home court','tip off','full court','half court','backboard','rim rattler','nothing but net','ball handler','point guard','shooting guard','small forward','power forward','center court','starting five','bench mob','defensive stance','box out','fast hands','ankle breaker','poster dunk','heat check','swish city','game winner','road game','playoff mode','finals MVP','Larry O’Brien','March Madness','Dream Team','Bad Boys','Showtime Lakers','Splash Brothers','Run TMC','Lob City','Grit and Grind','Fear the Deer','We Believe','The Last Dance','Air Jordan','The Answer','The Big Fundamental','The Greek Freak','The Joker','Chef Curry','King James','Black Mamba','The Logo','The Admiral','The Dream','The Mailman','The Glove','The Worm','The Truth','The Big Ticket','The Matrix','White Chocolate','The Answer','Hoosiers','Rucker Park','Madison Square Garden','United Center','Chase Center','TD Garden','Crypto dot com Arena','Staples Center','The Forum','Boston Garden','The Garden',' hardwood classic','NBA All Star','Rising Stars','Slam Dunk Contest','Three Point Contest','Defensive Player','Most Valuable Player','Rookie of the Year','Sixth Man Award','All NBA First Team','Olympic gold medal','WNBA Finals','WNBA All Star','WNBA champion','paint protection','defensive anchor','court vision',' clutch gene','winning streak','road to the finals','banner number eighteen','paris olympics','Dream Shake','Sky Hook','Killer crossover','Tomahawk dunk','Windmill jam','Finger roll','Dream Team twenty four','Game seven','Sweet sixteen','Final Four','March to madness','Hoop dreams','Basketball Hall','Tip your cap','Play the right way','Buckets on buckets','Next play mentality'
-];
-const uniqueWords=[...new Set(words.map(w=>w.trim()).filter(Boolean))];
-let playing=false,word='',deck=[],wordsCompleted=0,correctCharacters=0,typingTimeMs=0,activeWordAt=null,errors=0,score=0,streak=0,maxStreak=0,swishes=0,time=45,last=performance.now(),balls=[],particles=[],soundOn=true,musicOn=false,audio=null,statusTimeout=0,best=0,records=[],peer=null,connection=null,opponent={name:'',score:0,words:0,wpm:0};
-const safeRead=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},safeWrite=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-best=Number(safeRead('swishTypingBest',0))||0;records=safeRead('swishStreetRuns',[]);if(!Array.isArray(records))records=[];
-const shuffled=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-const name=()=>{let n=$('#nickname').value.trim().replace(/[<>]/g,'').slice(0,16);if(!n)n='Rookie';$('#nickname').value=n;safeWrite('swishStreetNickname',n);return n};
-$('#nickname').value=safeRead('swishStreetNickname','');
-function showHistory(){const h=$('#history');if(!records.length){h.innerHTML='Your recent runs will show here after your first game.';return}h.innerHTML='<strong>RECENT RUNS</strong><ol>'+records.slice(0,5).map(r=>'<li>'+r.date+' · '+r.score+' pts · '+r.wpm+' WPM · '+r.words+' words</li>').join('')+'</ol>'}
-function currentWpm(){return typingTimeMs>0?Math.round((correctCharacters/5)/(typingTimeMs/60000)):0}
-function renderPrompt(){const typed=input.value.toLowerCase();$('#prompt').innerHTML=[...word].map((ch,i)=>'<span class="letter '+(i<typed.length?'done':i===typed.length?'next':'')+'" aria-label="'+(ch===' '?'space':ch)+'">'+(ch===' '?'·':ch)+'</span>').join('')}
-function nextWord(){if(!deck.length)deck=shuffled(uniqueWords);word=deck.pop();safeWrite('swishStreetWordDeck',deck);$('#wordNo').textContent=String(wordsCompleted+1).padStart(2,'0');input.value='';input.classList.remove('error');renderPrompt();activeWordAt=null;errors=0}
-function setResults(){const rows=[['POINTS',score],['WORDS',wordsCompleted],['SWISHES',swishes],['BEST STREAK',maxStreak+'×'],['ACTIVE WPM',currentWpm()],['PERSONAL BEST',Math.max(best,score)]];$('#resultStats').innerHTML='<div class="results">'+rows.map(([l,v])=>'<div class="result"><b>'+v+'</b><small>'+l+'</small></div>').join('')+'</div>'+ (opponent.name?'<div class="opponent show">'+opponent.name+': '+opponent.score+' points · '+opponent.wpm+' WPM</div>':'')}
-function showHome(){playing=false;input.disabled=true;input.value='';$('#modal').classList.remove('off');$('#eyebrow').textContent='ONE COURT. FORTY-FIVE SECONDS.';$('#title').innerHTML='TYPE IT.<br>SWISH IT.';$('#copy').textContent='NBA legends, teams, moves, and moments. No repeated prompts in a run. Quick, typo-free words get the clean swish bonus.';$('#resultStats').innerHTML='';$('#start').textContent='STEP ON COURT  ↗';$('#status').textContent='Type a word to take your first shot.';showHistory()}
-function begin(){playing=false;wordsCompleted=0;correctCharacters=0;typingTimeMs=0;activeWordAt=null;score=0;streak=0;maxStreak=0;swishes=0;time=45;deck=safeRead('swishStreetWordDeck',[]);if(!Array.isArray(deck)||deck.some(w=>!uniqueWords.includes(w)))deck=[];if(!deck.length)deck=shuffled(uniqueWords);balls=[];particles=[];if(statusTimeout)clearTimeout(statusTimeout);$('#score').textContent='00';$('#time').textContent='45';$('#streak').textContent='0×';$('#wpm').textContent='0';$('#shots').textContent='0';$('#wordNo').textContent='01';$('#resultStats').innerHTML='';renderOpponent();input.disabled=false;$('#modal').classList.add('off');name();playing=true;last=performance.now();nextWord();input.focus({preventScroll:true});if(musicOn)track.play().catch(()=>{})}
-$('#start').addEventListener('click',begin);$('#reset').addEventListener('click',showHome);
-$('#sound').addEventListener('click',()=>{soundOn=!soundOn;$('#sound').textContent=soundOn?'SFX ON ♪':'SFX OFF';$('#sound').setAttribute('aria-pressed',String(soundOn))});
-$('#music').addEventListener('click',()=>{musicOn=!musicOn;$('#music').textContent=musicOn?'MUSIC ON ♫':'MUSIC OFF ♫';$('#music').setAttribute('aria-pressed',String(musicOn));if(musicOn&&playing)track.play().catch(()=>{});else track.pause()});
-function sendScore(){if(connection?.open)connection.send({type:'score',name:name(),score,words:wordsCompleted,wpm:currentWpm(),streak:maxStreak})}
-function showPeerStatus(t){$('#opponent').textContent=t;$('#opponent').classList.add('show')}
-function renderOpponent(){const el=$('#liveOpponent');if(!el)return;el.textContent=opponent.name?(opponent.name+' · '+opponent.score+' PTS · '+opponent.wpm+' WPM'):'';el.classList.toggle('show',Boolean(opponent.name))}
-function attachConnection(c){connection=c;c.on('open',()=>{showPeerStatus('Connected to your opponent. Good luck!');connection.send({type:'hello',name:name()});sendScore()});c.on('data',m=>{if(!m||typeof m!=='object')return;if(m.type==='hello'){opponent.name=String(m.name||'Opponent').replace(/[<>]/g,'').slice(0,16);showPeerStatus(opponent.name+' is in the room · start your runs!');renderOpponent()}if(m.type==='score'){opponent.name=String(m.name||'Opponent').replace(/[<>]/g,'').slice(0,16);opponent.score=Number(m.score)||0;opponent.words=Number(m.words)||0;opponent.wpm=Number(m.wpm)||0;$('#opponent').textContent=opponent.name+': '+opponent.score+' pts · '+opponent.wpm+' WPM';$('#opponent').classList.add('show');renderOpponent();if(!playing)setResults()}});c.on('close',()=>{opponent.name='';renderOpponent();showPeerStatus('Opponent disconnected.')});c.on('error',()=>showPeerStatus('Room connection failed.'))}
-function setupPeer(){if(peer)return peer;if(!window.Peer){showPeerStatus('Online play needs an internet connection.');return null}peer=new Peer();peer.on('error',e=>showPeerStatus(e.type==='peer-unavailable'?'Room not found. Check the code.':'Could not connect. Try again.'));peer.on('connection',attachConnection);return peer}
-$('#hostRoom').addEventListener('click',()=>{const p=setupPeer();if(!p)return;showPeerStatus('Creating a room…');p.on('open',id=>{const url=new URL(location.href);url.searchParams.set('join',id);$('#inviteLink').value=url.href;$('#inviteRow').hidden=false;$('#roomCode').value=id;showPeerStatus('Room ready. Send your invite link to a friend.')})});
-$('#joinRoom').addEventListener('click',()=>{const code=$('#roomCode').value.trim()||new URL(location.href).searchParams.get('join');if(!code){showPeerStatus('Enter your friend’s room code or open their invite link.');return}const p=setupPeer();if(!p)return;showPeerStatus('Joining room…');p.on('open',()=>attachConnection(p.connect(code,{reliable:true,metadata:{name:name()}})))});
-$('#copyInvite').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#inviteLink').value);$('#copyInvite').textContent='COPIED!'}catch{$('#inviteLink').select();document.execCommand('copy');$('#copyInvite').textContent='COPIED!'}});
-const invite=new URL(location.href).searchParams.get('join');if(invite){$('#roomCode').value=invite;showPeerStatus('Invite link detected. Press JOIN to connect.')}
-window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&e.target!==input){showHome();return}if(!playing&&e.target!==input&&(e.key===' '||e.key==='Enter'))begin()});
-input.addEventListener('input',()=>{if(!playing)return;let value=input.value.toLowerCase();if(value.length&&!activeWordAt)activeWordAt=performance.now();const fits=value.length<=word.length&&[...value].every((ch,i)=>ch===word[i]);if(!fits){errors++;input.value=value.slice(0,-1);input.classList.add('error');beep(170,.06);setTimeout(()=>input.classList.remove('error'),280);value=input.value.toLowerCase()}else if(input.value!==value)input.value=value;renderPrompt();if(value===word){const now=performance.now(),elapsed=(now-activeWordAt)/1000;typingTimeMs+=now-activeWordAt;correctCharacters+=word.length;const fastLimit=.48+word.length*.19,clean=errors===0&&elapsed<=fastLimit;wordsCompleted++;$('#shots').textContent=wordsCompleted;takeShot(clean);sendScore();nextWord();input.focus({preventScroll:true})}});
-function beep(freq,duration){if(!soundOn)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();const osc=audio.createOscillator(),gain=audio.createGain();osc.frequency.value=freq;osc.type='sine';gain.gain.setValueAtTime(.05,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);osc.connect(gain).connect(audio.destination);osc.start();osc.stop(audio.currentTime+duration)}catch{}}
-function confetti(x,y,color){for(let i=0;i<24;i++)particles.push({x,y,vx:(Math.random()-.5)*260,vy:-Math.random()*270-50,life:1,color,size:3+Math.random()*4})}
-function takeShot(clean){const vx=850,dx=(rim.left+rim.right)/2-start.x,flight=dx/vx,vy=(rim.y-start.y-.5*gravity*flight*flight)/flight;balls.push({x:start.x,y:start.y,vx,vy,t:0,flight,clean,scored:false});$('#status').innerHTML=clean?'<b>PERFECT RELEASE.</b> &nbsp; Here comes the swish!':'<b>SHOT UP.</b> &nbsp; Keep the words coming!';if(statusTimeout)clearTimeout(statusTimeout)}
-function scoreBall(ball){if(ball.scored)return;ball.scored=true;score+=ball.clean?3:2;streak++;maxStreak=Math.max(maxStreak,streak);if(ball.clean)swishes++;$('#score').textContent=String(score).padStart(2,'0');$('#streak').textContent=streak+'×';$('#wpm').textContent=String(currentWpm());$('#status').innerHTML=ball.clean?'<b>PURE SWISH! +3</b> &nbsp; Clean words, clean buckets.':'<b>BUCKET! +2</b> &nbsp; Type the next play.';confetti((rim.left+rim.right)/2,rim.y,ball.clean?'#c9f36a':'#ff8955');beep(ball.clean?880:640,.2);sendScore();statusTimeout=setTimeout(()=>{if(playing)$('#status').innerHTML='<b>'+streak+' in a row.</b> &nbsp; Keep your fingers warm.'},800)}
-function finish(now=performance.now()){if(!playing)return;playing=false;input.disabled=true;const rec={date:new Date().toLocaleDateString(),name:name(),score,words:wordsCompleted,wpm:currentWpm(),swishes,maxStreak};records.unshift(rec);records=records.slice(0,30);safeWrite('swishStreetRuns',records);if(score>best){best=score;safeWrite('swishTypingBest',best)}$('#modal').classList.remove('off');$('#eyebrow').textContent='FINAL BUZZER · '+name().toUpperCase();$('#title').innerHTML=score?'NICE<br>RUN.':'RUN IT<br>BACK.';setResults();$('#copy').textContent='Your run is saved on this device. Challenge a friend to beat it.';$('#start').textContent='RESTART GAME ↻';$('#status').innerHTML='<b>BUZZER.</b> &nbsp; Your score is saved.';sendScore();showHistory()}
-function update(dt,now){if(playing){time=Math.max(0,time-dt);$('#time').textContent=String(Math.ceil(time)).padStart(2,'0');$('#wpm').textContent=String(currentWpm());if(time<=0){input.disabled=true;$('#status').innerHTML='<b>BUZZER.</b> &nbsp; Let the last shot fall.'}}for(const ball of balls){ball.t+=dt;ball.x=start.x+ball.vx*ball.t;ball.y=start.y+ball.vy*ball.t+.5*gravity*ball.t*ball.t;if(!ball.scored&&ball.t>=ball.flight)scoreBall(ball)}balls=balls.filter(b=>b.t<.98);if(playing&&time<=0&&balls.length===0)finish(now);for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=470*dt;p.life-=dt*1.45}particles=particles.filter(p=>p.life>0)}
-function background(){ctx.clearRect(0,0,W,H);const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#d6a16c');sky.addColorStop(.64,'#ce8d59');sky.addColorStop(1,'#bd764d');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);ctx.fillStyle='#b67a55';ctx.fillRect(0,0,W,214);for(let i=0;i<9;i++){const x=i*117-12;ctx.fillStyle=i%2?'#d5a578':'#c88c61';ctx.globalAlpha=.3;ctx.fillRect(x,25,78,111);ctx.globalAlpha=1;ctx.fillStyle='#9d634b';ctx.fillRect(x+11,40,19,30);ctx.fillRect(x+43,40,19,30);ctx.fillRect(x+11,85,51,41)}ctx.fillStyle='#f4c278';ctx.globalAlpha=.38;ctx.beginPath();ctx.arc(700,56,24,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#e6ad70';ctx.fillRect(0,214,W,151);ctx.strokeStyle='#f7d6a3';ctx.lineWidth=3;ctx.globalAlpha=.72;ctx.beginPath();ctx.moveTo(0,floor);ctx.lineTo(W,floor);ctx.moveTo(122,floor);ctx.lineTo(122,244);ctx.arc(122,305,61,-Math.PI/2,Math.PI/2);ctx.moveTo(0,252);ctx.lineTo(76,252);ctx.lineTo(76,355);ctx.lineTo(0,355);ctx.stroke();ctx.globalAlpha=1;ctx.strokeStyle='#794f40';ctx.lineWidth=2;ctx.globalAlpha=.28;for(let x=0;x<W;x+=27){ctx.beginPath();ctx.moveTo(x,214);ctx.lineTo(x,246);ctx.stroke()}ctx.beginPath();ctx.moveTo(0,228);ctx.lineTo(W,228);ctx.stroke();ctx.globalAlpha=1}
-function player(){const x=300,y=floor;ctx.fillStyle='#203a30';ctx.beginPath();ctx.ellipse(x,y+1,28,6,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#234035';ctx.lineWidth=12;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-7,y-10);ctx.lineTo(x-15,y-52);ctx.lineTo(x-22,y-78);ctx.moveTo(x+6,y-10);ctx.lineTo(x+14,y-44);ctx.lineTo(x+5,y-72);ctx.stroke();ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(x,y-78);ctx.lineTo(x-8,y-133);ctx.lineTo(x+6,y-164);ctx.stroke();ctx.fillStyle='#203a30';ctx.beginPath();ctx.arc(x+7,y-179,17,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#e8c09a';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x-8,y-151);ctx.lineTo(x-32,y-132);ctx.lineTo(x-35,y-115);ctx.moveTo(x+6,y-156);ctx.lineTo(x+27,y-133);ctx.lineTo(x+44,y-128);ctx.stroke()}
-function hoop(){ctx.fillStyle='#4c5547';ctx.fillRect(rim.boardX,150,10,215);ctx.fillStyle='#30433a';ctx.fillRect(rim.boardX+10,150,4,215);ctx.fillStyle='#f5efde';ctx.beginPath();ctx.roundRect(rim.boardX-15,93,14,83,4);ctx.fill();ctx.fillStyle='#d7ecdf';ctx.fillRect(rim.boardX-12,104,8,55);ctx.strokeStyle='#ef6951';ctx.lineWidth=3;ctx.strokeRect(rim.boardX-12,128,8,20);ctx.strokeStyle='#eadfc8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(rim.boardX-14,158);ctx.lineTo(rim.right-8,158);ctx.stroke();const L=rim.left,R=rim.right,C=(L+R)/2,Y=rim.y;ctx.fillStyle='#df8551';ctx.beginPath();ctx.ellipse(C,Y+1,(R-L)/2,8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d9774a';ctx.beginPath();ctx.ellipse(C,Y-2,(R-L)/2-12,4,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#f8eddb';ctx.lineWidth=1.7;ctx.globalAlpha=.92;const bottom=Y+59,half=19,n=8;for(let i=0;i<=n;i++){const t=i/n,x=L+8+(R-L-16)*t,foot=C-half+2*half*t;ctx.beginPath();ctx.moveTo(x,Y+3);ctx.quadraticCurveTo(C+(x-C)*.8,bottom-16,foot,bottom);ctx.stroke()}for(let j=1;j<=3;j++){const t=j/4,y=Y+3+(bottom-Y-3)*t,w=(R-L)/2-8-((R-L)/2-8-half)*t;ctx.beginPath();ctx.moveTo(C-w,y);ctx.quadraticCurveTo(C,y+5,C+w,y);ctx.stroke()}ctx.globalAlpha=1;ctx.strokeStyle='#f1724c';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(C,Y,(R-L)/2,8,0,0,Math.PI*2);ctx.stroke()}
-function drawBall(x,y,r=16,spin=0){const g=ctx.createRadialGradient(x-5,y-6,2,x,y,r);g.addColorStop(0,'#ffc37a');g.addColorStop(1,'#e96832');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.save();ctx.translate(x,y);ctx.rotate(spin);ctx.strokeStyle='#713b2d';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r,-1.25,1.25);ctx.moveTo(-r+2,-5);ctx.quadraticCurveTo(0,0,r-2,5);ctx.moveTo(-7,-r+2);ctx.quadraticCurveTo(0,0,7,r-2);ctx.stroke();ctx.restore()}
-function draw(){background();player();for(const ball of balls){if(ball.t<.94){for(let i=3;i>=1;i--){const t=Math.max(0,ball.t-i*.022),x=start.x+ball.vx*t,y=start.y+ball.vy*t+.5*gravity*t*t;ctx.globalAlpha=.12*i;ctx.fillStyle=ball.clean?'#c9f36a':'#ffad69';ctx.beginPath();ctx.arc(x,y,8-i,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;drawBall(ball.x,ball.y,16,ball.t*11)}}hoop();if(!balls.length&&playing)drawBall(start.x,start.y,16,performance.now()/450);for(const p of particles){ctx.globalAlpha=p.life;ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.size,p.size*1.6)}ctx.globalAlpha=1}
-function frame(now){const dt=Math.min((now-last)/1000,.04)||0;last=now;update(dt,now);draw();requestAnimationFrame(frame)}showHistory();requestAnimationFrame(frame);
-})();
-
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10271f" />
+    <meta
+      name="description"
+      content="Type basketball words, sink shots, and challenge a friend in Swish Street."
+    />
+    <title>Swish Street — Type & Shoot</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f4f0df;
+        --muted: #a3b2a5;
+        --lime: #c9f36a;
+        --orange: #ff8955;
+        --line: rgba(242, 240, 221, 0.13);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(ellipse at 50% 0%, #274839 0, #10271f 56%, #0b1b16 100%);
+        color: var(--ink);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 22px;
+        overflow-x: hidden;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      .shell {
+        width: min(1040px, 100%);
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .brand {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        font-weight: 900;
+        letter-spacing: 0.11em;
+        font-size: 13px;
+      }
+      .brandmark {
+        width: 37px;
+        height: 37px;
+        border-radius: 12px;
+        background: var(--lime);
+        display: grid;
+        place-items: center;
+        color: #193125;
+        font-size: 21px;
+        box-shadow: 0 5px 25px #c9f36a33;
+      }
+      .tag {
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+      .game {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: #10271fd9;
+        overflow: hidden;
+        box-shadow: 0 30px 100px #0005;
+      }
+      .topbar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 19px 24px;
+        border-bottom: 1px solid var(--line);
+      }
+      .team {
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        color: var(--muted);
+        font-weight: 800;
+      }
+      .team.right {
+        text-align: right;
+      }
+      .scoreboard {
+        display: flex;
+        align-items: center;
+        gap: clamp(6px, 1.8vw, 19px);
+      }
+      .metric {
+        text-align: center;
+        min-width: 70px;
+      }
+      .metric small {
+        display: block;
+        color: var(--muted);
+        font-weight: 800;
+        font-size: 9px;
+        letter-spacing: 0.16em;
+        margin-bottom: 3px;
+      }
+      .metric strong {
+        font-size: 24px;
+        font-variant-numeric: tabular-nums;
+      }
+      .divider {
+        height: 35px;
+        width: 1px;
+        background: var(--line);
+      }
+      .court-wrap {
+        position: relative;
+        padding: 15px 20px 0;
+        background: linear-gradient(#19372c, #17342a);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 920/440;
+        border-radius: 16px;
+        background: #d79a61;
+      }
+      .court-label {
+        position: absolute;
+        top: 27px;
+        left: 35px;
+        color: #fff1d7;
+        background: #452d2480;
+        border: 1px solid #fff4;
+        padding: 7px 10px;
+        border-radius: 999px;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+      }
+      .type-panel {
+        padding: 18px 24px 20px;
+        background: #122920;
+        border-top: 1px solid #ffffff12;
+      }
+      .word-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+      }
+      .word-row strong {
+        color: var(--lime);
+        letter-spacing: 0.1em;
+      }
+      .word-count {
+        font-variant-numeric: tabular-nums;
+      }
+      .prompt {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+        margin: 0 auto 15px;
+        min-height: 51px;
+        align-items: center;
+        font-size: clamp(20px, 4vw, 38px);
+        line-height: 1;
+        font-weight: 950;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .prompt .letter {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        min-width: clamp(27px, 4vw, 42px);
+        height: 48px;
+        padding: 0 5px;
+        border-radius: 9px;
+        color: #75877b;
+        background: #ffffff08;
+        border: 1px solid #ffffff10;
+        transition:
+          transform 0.12s,
+          background 0.12s,
+          color 0.12s;
+      }
+      .prompt .letter.done {
+        color: #183026;
+        background: var(--lime);
+        border-color: var(--lime);
+        box-shadow: 0 5px 18px #c9f36a22;
+      }
+      .prompt .letter.next {
+        color: #f4f0df;
+        border-color: #c9f36a65;
+      }
+      .type-input {
+        display: block;
+        width: min(470px, 100%);
+        height: 54px;
+        margin: 0 auto;
+        border: 1px solid #ffffff22;
+        border-radius: 13px;
+        background: #0b1b16;
+        color: #f4f0df;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        outline: none;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .type-input::placeholder {
+        color: #789083;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+      }
+      .type-input:focus {
+        border-color: #c9f36a99;
+        box-shadow: 0 0 0 3px #c9f36a18;
+      }
+      .type-input.error {
+        border-color: #ff8955;
+        box-shadow: 0 0 0 3px #ff895533;
+        animation: nudge 0.18s linear 2;
+      }
+      @keyframes nudge {
+        25% {
+          transform: translateX(-4px);
+        }
+        75% {
+          transform: translateX(4px);
+        }
+      }
+      .type-help {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        color: #91a397;
+        font-size: 10px;
+      }
+      .type-help b {
+        color: #e1e8db;
+      }
+      .bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 23px 17px;
+        gap: 12px;
+      }
+      .status {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .status b {
+        color: var(--lime);
+      }
+      .actions {
+        display: flex;
+        gap: 9px;
+      }
+      .btn {
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: #ffffff0a;
+        padding: 10px 15px;
+        border-radius: 11px;
+        font-weight: 800;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        transition: 0.16s;
+      }
+      .btn:hover {
+        background: #ffffff16;
+        transform: translateY(-1px);
+      }
+      .btn.primary {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: #15271e;
+      }
+      .btn.primary:hover {
+        background: #dbff89;
+      }
+      .modal {
+        position: absolute;
+        inset: 15px 20px 0;
+        display: grid;
+        place-items: center;
+        background: #0b1b168c;
+        border-radius: 16px;
+        backdrop-filter: blur(4px);
+        transition: opacity 0.2s;
+        z-index: 2;
+      }
+      .modal.off {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .card {
+        text-align: center;
+        width: min(500px, 94%);
+        max-height: 95%;
+        overflow: auto;
+        padding: 24px;
+        border: 1px solid #ffffff24;
+        border-radius: 20px;
+        background: #11281fee;
+        box-shadow: 0 20px 65px #0006;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        color: var(--lime);
+        font-weight: 900;
+      }
+      .card h1 {
+        font-size: clamp(35px, 7vw, 54px);
+        line-height: 0.97;
+        letter-spacing: -0.06em;
+        margin: 12px 0;
+      }
+      .card p {
+        font-size: 13px;
+        line-height: 1.6;
+        color: #aebcaf;
+        margin: 12px 0 21px;
+      }
+      .card .primary {
+        padding: 13px 22px;
+        font-size: 12px;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .profile input,
+      .room-row input {
+        min-width: 0;
+        border: 1px solid #ffffff22;
+        border-radius: 9px;
+        background: #0b1b16;
+        color: var(--ink);
+        padding: 9px 11px;
+        font-size: 12px;
+        outline: none;
+      }
+      .profile input {
+        width: 180px;
+      }
+      .room-tools {
+        border-top: 1px solid #ffffff16;
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+      .room-row {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        margin: 7px 0;
+        flex-wrap: wrap;
+      }
+      .room-row input {
+        width: 180px;
+      }
+      .small {
+        font-size: 9px;
+        padding: 8px 10px;
+      }
+      .history {
+        margin-top: 13px;
+        text-align: left;
+        font-size: 10px;
+        color: #aebcaf;
+      }
+      .history strong {
+        color: var(--lime);
+      }
+      .history ol {
+        margin: 5px 0 0;
+        padding-left: 22px;
+        max-height: 68px;
+        overflow: auto;
+      }
+      .results {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .result {
+        padding: 9px 5px;
+        border-radius: 10px;
+        background: #ffffff0a;
+      }
+      .result b {
+        display: block;
+        color: var(--lime);
+        font-size: 19px;
+      }
+      .result small {
+        font-size: 8px;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+      .opponent {
+        display: none;
+        color: #dce7d5;
+        font-size: 11px;
+        margin-top: 8px;
+      }
+      .opponent.show {
+        display: block;
+      }
+      .online-score {
+        display: none;
+        text-align: center;
+        padding: 7px 12px;
+        color: #dce7d5;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        background: #0d211a;
+      }
+      .online-score.show {
+        display: block;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .profile input,
+      .room-row input {
+        min-width: 0;
+        border: 1px solid #ffffff22;
+        border-radius: 9px;
+        background: #0b1b16;
+        color: var(--ink);
+        padding: 9px 11px;
+        font-size: 12px;
+        outline: none;
+      }
+      .profile input {
+        width: 180px;
+      }
+      .room-tools {
+        border-top: 1px solid #ffffff16;
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+      .room-row {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        margin: 7px 0;
+        flex-wrap: wrap;
+      }
+      .room-row input {
+        width: 180px;
+      }
+      .small {
+        font-size: 9px;
+        padding: 8px 10px;
+      }
+      .history {
+        margin-top: 13px;
+        text-align: left;
+        font-size: 10px;
+        color: #aebcaf;
+      }
+      .history strong {
+        color: var(--lime);
+      }
+      .history ol {
+        margin: 5px 0 0;
+        padding-left: 22px;
+        max-height: 68px;
+        overflow: auto;
+      }
+      .results {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .result {
+        padding: 9px 5px;
+        border-radius: 10px;
+        background: #ffffff0a;
+      }
+      .result b {
+        display: block;
+        color: var(--lime);
+        font-size: 19px;
+      }
+      .result small {
+        font-size: 8px;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+      .opponent {
+        display: none;
+        color: #dce7d5;
+        font-size: 11px;
+        margin-top: 8px;
+      }
+      .opponent.show {
+        display: block;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .profile input,
+      .room-row input {
+        min-width: 0;
+        border: 1px solid #ffffff22;
+        border-radius: 9px;
+        background: #0b1b16;
+        color: var(--ink);
+        padding: 9px 11px;
+        font-size: 12px;
+        outline: none;
+      }
+      .profile input {
+        width: 180px;
+      }
+      .room-tools {
+        border-top: 1px solid #ffffff16;
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+      .room-row {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        margin: 7px 0;
+        flex-wrap: wrap;
+      }
+      .room-row input {
+        width: 180px;
+      }
+      .small {
+        font-size: 9px;
+        padding: 8px 10px;
+      }
+      .history {
+        margin-top: 13px;
+        text-align: left;
+        font-size: 10px;
+        color: #aebcaf;
+      }
+      .history strong {
+        color: var(--lime);
+      }
+      .history ol {
+        margin: 5px 0 0;
+        padding-left: 22px;
+        max-height: 68px;
+        overflow: auto;
+      }
+      .results {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .result {
+        padding: 9px 5px;
+        border-radius: 10px;
+        background: #ffffff0a;
+      }
+      .result b {
+        display: block;
+        color: var(--lime);
+        font-size: 19px;
+      }
+      .result small {
+        font-size: 8px;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+      .opponent {
+        display: none;
+        color: #dce7d5;
+        font-size: 11px;
+        margin-top: 8px;
+      }
+      .opponent.show {
+        display: block;
+      }
+      .footer {
+        text-align: center;
+        margin-top: 13px;
+        color: #70877a;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+      }
+      @media (max-width: 620px) {
+        body {
+          padding: 12px;
+        }
+        .topbar {
+          padding: 14px 12px;
+          grid-template-columns: 1fr;
+        }
+        .team {
+          display: none;
+        }
+        .scoreboard {
+          justify-content: center;
+        }
+        .team {
+          font-size: 8px;
+        }
+        .scoreboard {
+          gap: 9px;
+        }
+        .metric {
+          min-width: 49px;
+        }
+        .metric strong {
+          font-size: 20px;
+        }
+        .court-wrap {
+          padding: 10px 9px 0;
+        }
+        .court-label {
+          top: 17px;
+          left: 20px;
+          font-size: 8px;
+        }
+        .type-panel {
+          padding: 14px 12px 16px;
+        }
+        .prompt {
+          min-height: 42px;
+        }
+        .prompt .letter {
+          height: 34px;
+          min-width: clamp(14px, 4vw, 20px);
+          padding: 0 3px;
+          border-radius: 7px;
+        }
+        .type-input {
+          height: 48px;
+        }
+        .bottom {
+          padding: 11px 13px 14px;
+        }
+        .status {
+          font-size: 10px;
+        }
+        .btn {
+          padding: 9px 10px;
+          font-size: 9px;
+        }
+        .type-help {
+          gap: 6px 13px;
+          font-size: 9px;
+        }
+        .modal {
+          inset: 10px 9px 0;
+        }
+        .tag {
+          font-size: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div class="brand">
+          <div class="brandmark">↗</div>
+          <div>
+            SWISH STREET
+            <div class="tag">Neighborhood shooting club</div>
+          </div>
+        </div>
+        <div class="tag">TYPE &nbsp;·&nbsp; RELEASE &nbsp;·&nbsp; SWISH</div>
+      </header>
+      <section class="game" aria-label="Swish Street typing basketball game">
+        <div class="topbar">
+          <div class="team">HOME <span style="color: var(--lime)">·</span> PLAYER</div>
+          <div class="scoreboard">
+            <div class="metric"><small>POINTS</small><strong id="score">00</strong></div>
+            <div class="divider"></div>
+            <div class="metric"><small>TIME</small><strong id="time">45</strong></div>
+            <div class="divider"></div>
+            <div class="metric"><small>STREAK</small><strong id="streak">0×</strong></div>
+            <div class="divider"></div>
+            <div class="metric"><small>WPM</small><strong id="wpm">0</strong></div>
+          </div>
+          <div class="team right">VISITORS <span style="color: var(--orange)">·</span> RIM</div>
+        </div>
+        <div class="online-score" id="liveOpponent"></div>
+        <div class="court-wrap">
+          <canvas
+            id="court"
+            width="920"
+            height="440"
+            aria-label="A basketball court. Every correctly typed word sends a ball through the hoop."
+          ></canvas>
+          <div class="court-label">CITY GYM &nbsp;·&nbsp; OPEN RUN</div>
+          <div class="modal" id="modal">
+            <div class="card">
+              <div class="eyebrow" id="eyebrow">ONE COURT. FORTY-FIVE SECONDS.</div>
+              <h1 id="title">TYPE IT.<br />SWISH IT.</h1>
+              <p id="copy">
+                NBA legends, teams, moves, and moments. Prompts do not repeat until the full word
+                bank has been used. Quick, typo-free words get the clean swish bonus.
+              </p>
+              <label class="profile"
+                ><span class="tag">NICKNAME</span
+                ><input
+                  id="nickname"
+                  maxlength="16"
+                  autocomplete="nickname"
+                  placeholder="Court name"
+              /></label>
+              <div id="resultStats"></div>
+              <button class="btn primary" id="start">STEP ON COURT&nbsp; ↗</button>
+              <div class="room-tools">
+                <div class="tag">ONLINE DUEL · TWO PLAYERS</div>
+                <div class="room-row">
+                  <button class="btn small" id="hostRoom">CREATE ROOM</button
+                  ><input
+                    id="roomCode"
+                    placeholder="Friend’s room code"
+                    aria-label="Friend’s room code"
+                  /><button class="btn small" id="joinRoom">JOIN</button>
+                </div>
+                <div class="room-row" id="inviteRow" hidden>
+                  <input id="inviteLink" readonly aria-label="Invite link" /><button
+                    class="btn small"
+                    id="copyInvite"
+                  >
+                    COPY INVITE
+                  </button>
+                </div>
+                <div class="opponent" id="opponent">Waiting for opponent…</div>
+              </div>
+              <div class="history" id="history"></div>
+            </div>
+          </div>
+        </div>
+        <div class="type-panel">
+          <div class="word-row">
+            <span>NEXT PLAY &nbsp; <strong>TYPE THE WORD</strong></span
+            ><span class="word-count"
+              ><span id="wordNo">01</span> &nbsp;·&nbsp; <span id="shots">0</span> SHOTS</span
+            >
+          </div>
+          <div class="prompt" id="prompt" aria-live="polite"></div>
+          <input
+            class="type-input"
+            id="typeInput"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Type the word to shoot…"
+            aria-label="Type the basketball word shown above to take a shot"
+            disabled
+          />
+          <div class="type-help">
+            <span><b>Correct word</b> → automatic shot</span
+            ><span><b>Fast + typo-free</b> → 3-point swish</span
+            ><span><b>Backspace</b> to fix a typo</span>
+          </div>
+        </div>
+        <div class="bottom">
+          <div class="status" id="status">Type a word to take your first shot.</div>
+          <div class="actions">
+            <button class="btn" id="sound" aria-pressed="true">SFX ON ♪</button
+            ><button class="btn" id="music" aria-pressed="false">MUSIC OFF ♫</button
+            ><button class="btn" id="reset">MENU ↶</button>
+          </div>
+        </div>
+      </section>
+      <div class="footer">
+        MADE FOR THE LOVE OF THE GAME &nbsp; ✳ &nbsp; MUSIC WORKS OFFLINE · DUELS NEED INTERNET
+      </div>
+    </main>
+    <audio id="track" src="funked-up.mp3" loop preload="none"></audio>
+    <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+    <script>
+      (() => {
+        'use strict';
+        const canvas = document.querySelector('#court'),
+          ctx = canvas.getContext('2d'),
+          $ = (s) => document.querySelector(s),
+          input = $('#typeInput'),
+          track = $('#track');
+        const W = 920,
+          H = 440,
+          floor = 365,
+          gravity = 1250,
+          start = { x: 178, y: 322 },
+          rim = { left: 686, right: 770, y: 190, boardX: 792 };
+        const words = [
+          'Atlanta Hawks',
+          'Boston Celtics',
+          'Brooklyn Nets',
+          'Charlotte Hornets',
+          'Chicago Bulls',
+          'Cleveland Cavaliers',
+          'Dallas Mavericks',
+          'Denver Nuggets',
+          'Detroit Pistons',
+          'Golden State Warriors',
+          'Houston Rockets',
+          'Indiana Pacers',
+          'LA Clippers',
+          'Los Angeles Lakers',
+          'Memphis Grizzlies',
+          'Miami Heat',
+          'Milwaukee Bucks',
+          'Minnesota Timberwolves',
+          'New Orleans Pelicans',
+          'New York Knicks',
+          'Oklahoma City Thunder',
+          'Orlando Magic',
+          'Philadelphia 76ers',
+          'Phoenix Suns',
+          'Portland Trail Blazers',
+          'Sacramento Kings',
+          'San Antonio Spurs',
+          'Toronto Raptors',
+          'Utah Jazz',
+          'Washington Wizards',
+          'Michael Jordan',
+          'LeBron James',
+          'Kobe Bryant',
+          'Stephen Curry',
+          'Magic Johnson',
+          'Larry Bird',
+          'Shaquille O’Neal',
+          'Tim Duncan',
+          'Hakeem Olajuwon',
+          'Kareem Abdul Jabbar',
+          'Bill Russell',
+          'Wilt Chamberlain',
+          'Oscar Robertson',
+          'Julius Erving',
+          'Dirk Nowitzki',
+          'Kevin Durant',
+          'Giannis Antetokounmpo',
+          'Nikola Jokic',
+          'Luka Doncic',
+          'Anthony Edwards',
+          'A’ja Wilson',
+          'Diana Taurasi',
+          'Sue Bird',
+          'Candace Parker',
+          'Maya Moore',
+          'Caitlin Clark',
+          'Allen Iverson',
+          'Charles Barkley',
+          'Scottie Pippen',
+          'Dwyane Wade',
+          'Chris Paul',
+          'James Harden',
+          'Kawhi Leonard',
+          'Jayson Tatum',
+          'Joel Embiid',
+          'Kevin Garnett',
+          'Dennis Rodman',
+          'John Stockton',
+          'Isiah Thomas',
+          'Vince Carter',
+          'Tracy McGrady',
+          'Reggie Miller',
+          'David Robinson',
+          'Patrick Ewing',
+          'Moses Malone',
+          'Klay Thompson',
+          'Draymond Green',
+          'Ja Morant',
+          'Shai Gilgeous Alexander',
+          'Jalen Brunson',
+          'Victor Wembanyama',
+          'Kyrie Irving',
+          'Anthony Davis',
+          'Jimmy Butler',
+          'Damian Lillard',
+          'Paul George',
+          'Russell Westbrook',
+          'Carmelo Anthony',
+          'Yao Ming',
+          'Pau Gasol',
+          'Tony Parker',
+          'Manu Ginobili',
+          'Dikembe Mutombo',
+          'Grant Hill',
+          'Dominique Wilkins',
+          'Penny Hardaway',
+          'George Gervin',
+          'Pete Maravich',
+          'Elgin Baylor',
+          'Jerry West',
+          'Bob Cousy',
+          'Walt Frazier',
+          'Bill Walton',
+          'Nate Archibald',
+          'Earl Monroe',
+          'Rick Barry',
+          'Dave Cowens',
+          'George Mikan',
+          'Dolph Schayes',
+          'Naismith Hall of Fame',
+          'slam dunk',
+          'jump shot',
+          'three pointer',
+          'free throw',
+          'chase down block',
+          'alley oop',
+          'pick and roll',
+          'fast break',
+          'full court press',
+          'crossover dribble',
+          'behind the back',
+          'step back jumper',
+          'fadeaway shot',
+          'bank shot',
+          'no look pass',
+          'bounce pass',
+          'chest pass',
+          'entry pass',
+          'offensive rebound',
+          'defensive rebound',
+          'put back',
+          'and one',
+          'buzzer beater',
+          'shot clock',
+          'paint points',
+          'corner three',
+          'baseline drive',
+          'euro step',
+          'post up',
+          'triple double',
+          'double double',
+          'sixth player',
+          'home court',
+          'tip off',
+          'full court',
+          'half court',
+          'backboard',
+          'rim rattler',
+          'nothing but net',
+          'ball handler',
+          'point guard',
+          'shooting guard',
+          'small forward',
+          'power forward',
+          'center court',
+          'starting five',
+          'bench mob',
+          'defensive stance',
+          'box out',
+          'fast hands',
+          'ankle breaker',
+          'poster dunk',
+          'heat check',
+          'swish city',
+          'game winner',
+          'road game',
+          'playoff mode',
+          'finals MVP',
+          'Larry O’Brien',
+          'March Madness',
+          'Dream Team',
+          'Bad Boys',
+          'Showtime Lakers',
+          'Splash Brothers',
+          'Run TMC',
+          'Lob City',
+          'Grit and Grind',
+          'Fear the Deer',
+          'We Believe',
+          'The Last Dance',
+          'Air Jordan',
+          'The Answer',
+          'The Big Fundamental',
+          'The Greek Freak',
+          'The Joker',
+          'Chef Curry',
+          'King James',
+          'Black Mamba',
+          'The Logo',
+          'The Admiral',
+          'The Dream',
+          'The Mailman',
+          'The Glove',
+          'The Worm',
+          'The Truth',
+          'The Big Ticket',
+          'The Matrix',
+          'White Chocolate',
+          'The Answer',
+          'Hoosiers',
+          'Rucker Park',
+          'Madison Square Garden',
+          'United Center',
+          'Chase Center',
+          'TD Garden',
+          'Crypto dot com Arena',
+          'Staples Center',
+          'The Forum',
+          'Boston Garden',
+          'The Garden',
+          ' hardwood classic',
+          'NBA All Star',
+          'Rising Stars',
+          'Slam Dunk Contest',
+          'Three Point Contest',
+          'Defensive Player',
+          'Most Valuable Player',
+          'Rookie of the Year',
+          'Sixth Man Award',
+          'All NBA First Team',
+          'Olympic gold medal',
+          'WNBA Finals',
+          'WNBA All Star',
+          'WNBA champion',
+          'paint protection',
+          'defensive anchor',
+          'court vision',
+          ' clutch gene',
+          'winning streak',
+          'road to the finals',
+          'banner number eighteen',
+          'paris olympics',
+          'Dream Shake',
+          'Sky Hook',
+          'Killer crossover',
+          'Tomahawk dunk',
+          'Windmill jam',
+          'Finger roll',
+          'Dream Team twenty four',
+          'Game seven',
+          'Sweet sixteen',
+          'Final Four',
+          'March to madness',
+          'Hoop dreams',
+          'Basketball Hall',
+          'Tip your cap',
+          'Play the right way',
+          'Buckets on buckets',
+          'Next play mentality',
+        ];
+        const uniqueWords = [...new Set(words.map((w) => w.trim()).filter(Boolean))];
+        let playing = false,
+          word = '',
+          deck = [],
+          wordsCompleted = 0,
+          correctCharacters = 0,
+          typingTimeMs = 0,
+          activeWordAt = null,
+          errors = 0,
+          score = 0,
+          streak = 0,
+          maxStreak = 0,
+          swishes = 0,
+          time = 45,
+          last = performance.now(),
+          balls = [],
+          particles = [],
+          soundOn = true,
+          musicOn = false,
+          audio = null,
+          statusTimeout = 0,
+          best = 0,
+          records = [],
+          peer = null,
+          connection = null,
+          opponent = { name: '', score: 0, words: 0, wpm: 0 };
+        const safeRead = (k, f) => {
+            try {
+              return JSON.parse(localStorage.getItem(k)) ?? f;
+            } catch {
+              return f;
+            }
+          },
+          safeWrite = (k, v) => {
+            try {
+              localStorage.setItem(k, JSON.stringify(v));
+            } catch {}
+          };
+        best = Number(safeRead('swishTypingBest', 0)) || 0;
+        records = safeRead('swishStreetRuns', []);
+        if (!Array.isArray(records)) records = [];
+        const shuffled = (a) => {
+          const b = [...a];
+          for (let i = b.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [b[i], b[j]] = [b[j], b[i]];
+          }
+          return b;
+        };
+        const name = () => {
+          let n = $('#nickname').value.trim().replace(/[<>]/g, '').slice(0, 16);
+          if (!n) n = 'Rookie';
+          $('#nickname').value = n;
+          safeWrite('swishStreetNickname', n);
+          return n;
+        };
+        $('#nickname').value = safeRead('swishStreetNickname', '');
+        function showHistory() {
+          const h = $('#history');
+          if (!records.length) {
+            h.innerHTML = 'Your recent runs will show here after your first game.';
+            return;
+          }
+          h.innerHTML =
+            '<strong>RECENT RUNS</strong><ol>' +
+            records
+              .slice(0, 5)
+              .map(
+                (r) =>
+                  '<li>' +
+                  r.date +
+                  ' · ' +
+                  r.score +
+                  ' pts · ' +
+                  r.wpm +
+                  ' WPM · ' +
+                  r.words +
+                  ' words</li>',
+              )
+              .join('') +
+            '</ol>';
+        }
+        function currentWpm() {
+          return typingTimeMs > 0 ? Math.round(correctCharacters / 5 / (typingTimeMs / 60000)) : 0;
+        }
+        function renderPrompt() {
+          const typed = input.value.toLowerCase();
+          $('#prompt').innerHTML = [...word]
+            .map(
+              (ch, i) =>
+                '<span class="letter ' +
+                (i < typed.length ? 'done' : i === typed.length ? 'next' : '') +
+                '" aria-label="' +
+                (ch === ' ' ? 'space' : ch) +
+                '">' +
+                (ch === ' ' ? '·' : ch) +
+                '</span>',
+            )
+            .join('');
+        }
+        function nextWord() {
+          if (!deck.length) deck = shuffled(uniqueWords);
+          word = deck.pop().toLowerCase();
+          safeWrite('swishStreetWordDeck', deck);
+          $('#wordNo').textContent = String(wordsCompleted + 1).padStart(2, '0');
+          input.value = '';
+          input.classList.remove('error');
+          renderPrompt();
+          activeWordAt = null;
+          errors = 0;
+        }
+        function setResults() {
+          const rows = [
+            ['POINTS', score],
+            ['WORDS', wordsCompleted],
+            ['SWISHES', swishes],
+            ['BEST STREAK', maxStreak + '×'],
+            ['ACTIVE WPM', currentWpm()],
+            ['PERSONAL BEST', Math.max(best, score)],
+          ];
+          $('#resultStats').innerHTML =
+            '<div class="results">' +
+            rows
+              .map(([l, v]) => '<div class="result"><b>' + v + '</b><small>' + l + '</small></div>')
+              .join('') +
+            '</div>' +
+            (opponent.name
+              ? '<div class="opponent show">' +
+                opponent.name +
+                ': ' +
+                opponent.score +
+                ' points · ' +
+                opponent.wpm +
+                ' WPM</div>'
+              : '');
+        }
+        function showHome() {
+          playing = false;
+          input.disabled = true;
+          input.value = '';
+          $('#modal').classList.remove('off');
+          $('#eyebrow').textContent = 'ONE COURT. FORTY-FIVE SECONDS.';
+          $('#title').innerHTML = 'TYPE IT.<br>SWISH IT.';
+          $('#copy').textContent =
+            'NBA legends, teams, moves, and moments. No repeated prompts in a run. Quick, typo-free words get the clean swish bonus.';
+          $('#resultStats').innerHTML = '';
+          $('#start').textContent = 'STEP ON COURT  ↗';
+          $('#status').textContent = 'Type a word to take your first shot.';
+          showHistory();
+        }
+        function begin() {
+          playing = false;
+          wordsCompleted = 0;
+          correctCharacters = 0;
+          typingTimeMs = 0;
+          activeWordAt = null;
+          score = 0;
+          streak = 0;
+          maxStreak = 0;
+          swishes = 0;
+          time = 45;
+          deck = safeRead('swishStreetWordDeck', []);
+          if (!Array.isArray(deck) || deck.some((w) => !uniqueWords.includes(w))) deck = [];
+          if (!deck.length) deck = shuffled(uniqueWords);
+          balls = [];
+          particles = [];
+          if (statusTimeout) clearTimeout(statusTimeout);
+          $('#score').textContent = '00';
+          $('#time').textContent = '45';
+          $('#streak').textContent = '0×';
+          $('#wpm').textContent = '0';
+          $('#shots').textContent = '0';
+          $('#wordNo').textContent = '01';
+          $('#resultStats').innerHTML = '';
+          renderOpponent();
+          input.disabled = false;
+          $('#modal').classList.add('off');
+          name();
+          playing = true;
+          last = performance.now();
+          nextWord();
+          input.focus({ preventScroll: true });
+          if (musicOn) track.play().catch(() => {});
+        }
+        $('#start').addEventListener('click', begin);
+        $('#reset').addEventListener('click', showHome);
+        $('#sound').addEventListener('click', () => {
+          soundOn = !soundOn;
+          $('#sound').textContent = soundOn ? 'SFX ON ♪' : 'SFX OFF';
+          $('#sound').setAttribute('aria-pressed', String(soundOn));
+        });
+        $('#music').addEventListener('click', () => {
+          musicOn = !musicOn;
+          $('#music').textContent = musicOn ? 'MUSIC ON ♫' : 'MUSIC OFF ♫';
+          $('#music').setAttribute('aria-pressed', String(musicOn));
+          if (musicOn && playing) track.play().catch(() => {});
+          else track.pause();
+        });
+        function sendScore() {
+          if (connection?.open)
+            connection.send({
+              type: 'score',
+              name: name(),
+              score,
+              words: wordsCompleted,
+              wpm: currentWpm(),
+              streak: maxStreak,
+            });
+        }
+        function showPeerStatus(t) {
+          $('#opponent').textContent = t;
+          $('#opponent').classList.add('show');
+        }
+        function renderOpponent() {
+          const el = $('#liveOpponent');
+          if (!el) return;
+          el.textContent = opponent.name
+            ? opponent.name + ' · ' + opponent.score + ' PTS · ' + opponent.wpm + ' WPM'
+            : '';
+          el.classList.toggle('show', Boolean(opponent.name));
+        }
+        function attachConnection(c) {
+          connection = c;
+          c.on('open', () => {
+            showPeerStatus('Connected to your opponent. Good luck!');
+            connection.send({ type: 'hello', name: name() });
+            sendScore();
+          });
+          c.on('data', (m) => {
+            if (!m || typeof m !== 'object') return;
+            if (m.type === 'hello') {
+              opponent.name = String(m.name || 'Opponent')
+                .replace(/[<>]/g, '')
+                .slice(0, 16);
+              showPeerStatus(opponent.name + ' is in the room · start your runs!');
+              renderOpponent();
+            }
+            if (m.type === 'score') {
+              opponent.name = String(m.name || 'Opponent')
+                .replace(/[<>]/g, '')
+                .slice(0, 16);
+              opponent.score = Number(m.score) || 0;
+              opponent.words = Number(m.words) || 0;
+              opponent.wpm = Number(m.wpm) || 0;
+              $('#opponent').textContent =
+                opponent.name + ': ' + opponent.score + ' pts · ' + opponent.wpm + ' WPM';
+              $('#opponent').classList.add('show');
+              renderOpponent();
+              if (!playing) setResults();
+            }
+          });
+          c.on('close', () => {
+            opponent.name = '';
+            renderOpponent();
+            showPeerStatus('Opponent disconnected.');
+          });
+          c.on('error', () => showPeerStatus('Room connection failed.'));
+        }
+        function setupPeer() {
+          if (peer) return peer;
+          if (!window.Peer) {
+            showPeerStatus('Online play needs an internet connection.');
+            return null;
+          }
+          peer = new Peer();
+          peer.on('error', (e) =>
+            showPeerStatus(
+              e.type === 'peer-unavailable'
+                ? 'Room not found. Check the code.'
+                : 'Could not connect. Try again.',
+            ),
+          );
+          peer.on('connection', attachConnection);
+          return peer;
+        }
+        $('#hostRoom').addEventListener('click', () => {
+          const p = setupPeer();
+          if (!p) return;
+          showPeerStatus('Creating a room…');
+          p.on('open', (id) => {
+            const url = new URL(location.href);
+            url.searchParams.set('join', id);
+            $('#inviteLink').value = url.href;
+            $('#inviteRow').hidden = false;
+            $('#roomCode').value = id;
+            showPeerStatus('Room ready. Send your invite link to a friend.');
+          });
+        });
+        $('#joinRoom').addEventListener('click', () => {
+          const code =
+            $('#roomCode').value.trim() || new URL(location.href).searchParams.get('join');
+          if (!code) {
+            showPeerStatus('Enter your friend’s room code or open their invite link.');
+            return;
+          }
+          const p = setupPeer();
+          if (!p) return;
+          showPeerStatus('Joining room…');
+          p.on('open', () =>
+            attachConnection(p.connect(code, { reliable: true, metadata: { name: name() } })),
+          );
+        });
+        $('#copyInvite').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText($('#inviteLink').value);
+            $('#copyInvite').textContent = 'COPIED!';
+          } catch {
+            $('#inviteLink').select();
+            document.execCommand('copy');
+            $('#copyInvite').textContent = 'COPIED!';
+          }
+        });
+        const invite = new URL(location.href).searchParams.get('join');
+        if (invite) {
+          $('#roomCode').value = invite;
+          showPeerStatus('Invite link detected. Press JOIN to connect.');
+        }
+        window.addEventListener('keydown', (e) => {
+          if (e.key.toLowerCase() === 'r' && e.target !== input) {
+            showHome();
+            return;
+          }
+          if (!playing && e.target !== input && (e.key === ' ' || e.key === 'Enter')) begin();
+        });
+        input.addEventListener('input', () => {
+          if (!playing) return;
+          let value = input.value.toLowerCase();
+          if (value.length && !activeWordAt) activeWordAt = performance.now();
+          const fits = value.length <= word.length && [...value].every((ch, i) => ch === word[i]);
+          if (!fits) {
+            errors++;
+            input.value = value.slice(0, -1);
+            input.classList.add('error');
+            beep(170, 0.06);
+            setTimeout(() => input.classList.remove('error'), 280);
+            value = input.value.toLowerCase();
+          } else if (input.value !== value) input.value = value;
+          renderPrompt();
+          if (value === word) {
+            const now = performance.now(),
+              elapsed = (now - activeWordAt) / 1000;
+            typingTimeMs += now - activeWordAt;
+            correctCharacters += word.length;
+            const fastLimit = 0.48 + word.length * 0.19,
+              clean = errors === 0 && elapsed <= fastLimit;
+            wordsCompleted++;
+            $('#shots').textContent = wordsCompleted;
+            takeShot(clean);
+            sendScore();
+            nextWord();
+            input.focus({ preventScroll: true });
+          }
+        });
+        function beep(freq, duration) {
+          if (!soundOn) return;
+          try {
+            audio ??= new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audio.createOscillator(),
+              gain = audio.createGain();
+            osc.frequency.value = freq;
+            osc.type = 'sine';
+            gain.gain.setValueAtTime(0.05, audio.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + duration);
+            osc.connect(gain).connect(audio.destination);
+            osc.start();
+            osc.stop(audio.currentTime + duration);
+          } catch {}
+        }
+        function confetti(x, y, color) {
+          for (let i = 0; i < 24; i++)
+            particles.push({
+              x,
+              y,
+              vx: (Math.random() - 0.5) * 260,
+              vy: -Math.random() * 270 - 50,
+              life: 1,
+              color,
+              size: 3 + Math.random() * 4,
+            });
+        }
+        function takeShot(clean) {
+          const vx = 850,
+            dx = (rim.left + rim.right) / 2 - start.x,
+            flight = dx / vx,
+            vy = (rim.y - start.y - 0.5 * gravity * flight * flight) / flight;
+          balls.push({ x: start.x, y: start.y, vx, vy, t: 0, flight, clean, scored: false });
+          $('#status').innerHTML = clean
+            ? '<b>PERFECT RELEASE.</b> &nbsp; Here comes the swish!'
+            : '<b>SHOT UP.</b> &nbsp; Keep the words coming!';
+          if (statusTimeout) clearTimeout(statusTimeout);
+        }
+        function scoreBall(ball) {
+          if (ball.scored) return;
+          ball.scored = true;
+          score += ball.clean ? 3 : 2;
+          streak++;
+          maxStreak = Math.max(maxStreak, streak);
+          if (ball.clean) swishes++;
+          $('#score').textContent = String(score).padStart(2, '0');
+          $('#streak').textContent = streak + '×';
+          $('#wpm').textContent = String(currentWpm());
+          $('#status').innerHTML = ball.clean
+            ? '<b>PURE SWISH! +3</b> &nbsp; Clean words, clean buckets.'
+            : '<b>BUCKET! +2</b> &nbsp; Type the next play.';
+          confetti((rim.left + rim.right) / 2, rim.y, ball.clean ? '#c9f36a' : '#ff8955');
+          beep(ball.clean ? 880 : 640, 0.2);
+          sendScore();
+          statusTimeout = setTimeout(() => {
+            if (playing)
+              $('#status').innerHTML =
+                '<b>' + streak + ' in a row.</b> &nbsp; Keep your fingers warm.';
+          }, 800);
+        }
+        function finish(now = performance.now()) {
+          if (!playing) return;
+          playing = false;
+          input.disabled = true;
+          const rec = {
+            date: new Date().toLocaleDateString(),
+            name: name(),
+            score,
+            words: wordsCompleted,
+            wpm: currentWpm(),
+            swishes,
+            maxStreak,
+          };
+          records.unshift(rec);
+          records = records.slice(0, 30);
+          safeWrite('swishStreetRuns', records);
+          if (score > best) {
+            best = score;
+            safeWrite('swishTypingBest', best);
+          }
+          $('#modal').classList.remove('off');
+          $('#eyebrow').textContent = 'FINAL BUZZER · ' + name().toUpperCase();
+          $('#title').innerHTML = score ? 'NICE<br>RUN.' : 'RUN IT<br>BACK.';
+          setResults();
+          $('#copy').textContent =
+            'Your run is saved on this device. Challenge a friend to beat it.';
+          $('#start').textContent = 'RESTART GAME ↻';
+          $('#status').innerHTML = '<b>BUZZER.</b> &nbsp; Your score is saved.';
+          sendScore();
+          showHistory();
+        }
+        function update(dt, now) {
+          if (playing) {
+            time = Math.max(0, time - dt);
+            $('#time').textContent = String(Math.ceil(time)).padStart(2, '0');
+            $('#wpm').textContent = String(currentWpm());
+            if (time <= 0) {
+              input.disabled = true;
+              $('#status').innerHTML = '<b>BUZZER.</b> &nbsp; Let the last shot fall.';
+            }
+          }
+          for (const ball of balls) {
+            ball.t += dt;
+            ball.x = start.x + ball.vx * ball.t;
+            ball.y = start.y + ball.vy * ball.t + 0.5 * gravity * ball.t * ball.t;
+            if (!ball.scored && ball.t >= ball.flight) scoreBall(ball);
+          }
+          balls = balls.filter((b) => b.t < 0.98);
+          if (playing && time <= 0 && balls.length === 0) finish(now);
+          for (const p of particles) {
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 470 * dt;
+            p.life -= dt * 1.45;
+          }
+          particles = particles.filter((p) => p.life > 0);
+        }
+        function background() {
+          ctx.clearRect(0, 0, W, H);
+          const sky = ctx.createLinearGradient(0, 0, 0, H);
+          sky.addColorStop(0, '#d6a16c');
+          sky.addColorStop(0.64, '#ce8d59');
+          sky.addColorStop(1, '#bd764d');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#b67a55';
+          ctx.fillRect(0, 0, W, 214);
+          for (let i = 0; i < 9; i++) {
+            const x = i * 117 - 12;
+            ctx.fillStyle = i % 2 ? '#d5a578' : '#c88c61';
+            ctx.globalAlpha = 0.3;
+            ctx.fillRect(x, 25, 78, 111);
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = '#9d634b';
+            ctx.fillRect(x + 11, 40, 19, 30);
+            ctx.fillRect(x + 43, 40, 19, 30);
+            ctx.fillRect(x + 11, 85, 51, 41);
+          }
+          ctx.fillStyle = '#f4c278';
+          ctx.globalAlpha = 0.38;
+          ctx.beginPath();
+          ctx.arc(700, 56, 24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#e6ad70';
+          ctx.fillRect(0, 214, W, 151);
+          ctx.strokeStyle = '#f7d6a3';
+          ctx.lineWidth = 3;
+          ctx.globalAlpha = 0.72;
+          ctx.beginPath();
+          ctx.moveTo(0, floor);
+          ctx.lineTo(W, floor);
+          ctx.moveTo(122, floor);
+          ctx.lineTo(122, 244);
+          ctx.arc(122, 305, 61, -Math.PI / 2, Math.PI / 2);
+          ctx.moveTo(0, 252);
+          ctx.lineTo(76, 252);
+          ctx.lineTo(76, 355);
+          ctx.lineTo(0, 355);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = '#794f40';
+          ctx.lineWidth = 2;
+          ctx.globalAlpha = 0.28;
+          for (let x = 0; x < W; x += 27) {
+            ctx.beginPath();
+            ctx.moveTo(x, 214);
+            ctx.lineTo(x, 246);
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.moveTo(0, 228);
+          ctx.lineTo(W, 228);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        function player() {
+          const x = 300,
+            y = floor;
+          ctx.fillStyle = '#203a30';
+          ctx.beginPath();
+          ctx.ellipse(x, y + 1, 28, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#234035';
+          ctx.lineWidth = 12;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(x - 7, y - 10);
+          ctx.lineTo(x - 15, y - 52);
+          ctx.lineTo(x - 22, y - 78);
+          ctx.moveTo(x + 6, y - 10);
+          ctx.lineTo(x + 14, y - 44);
+          ctx.lineTo(x + 5, y - 72);
+          ctx.stroke();
+          ctx.lineWidth = 14;
+          ctx.beginPath();
+          ctx.moveTo(x, y - 78);
+          ctx.lineTo(x - 8, y - 133);
+          ctx.lineTo(x + 6, y - 164);
+          ctx.stroke();
+          ctx.fillStyle = '#203a30';
+          ctx.beginPath();
+          ctx.arc(x + 7, y - 179, 17, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#e8c09a';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(x - 8, y - 151);
+          ctx.lineTo(x - 32, y - 132);
+          ctx.lineTo(x - 35, y - 115);
+          ctx.moveTo(x + 6, y - 156);
+          ctx.lineTo(x + 27, y - 133);
+          ctx.lineTo(x + 44, y - 128);
+          ctx.stroke();
+        }
+        function hoop() {
+          ctx.fillStyle = '#4c5547';
+          ctx.fillRect(rim.boardX, 150, 10, 215);
+          ctx.fillStyle = '#30433a';
+          ctx.fillRect(rim.boardX + 10, 150, 4, 215);
+          ctx.fillStyle = '#f5efde';
+          ctx.beginPath();
+          ctx.roundRect(rim.boardX - 15, 93, 14, 83, 4);
+          ctx.fill();
+          ctx.fillStyle = '#d7ecdf';
+          ctx.fillRect(rim.boardX - 12, 104, 8, 55);
+          ctx.strokeStyle = '#ef6951';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(rim.boardX - 12, 128, 8, 20);
+          ctx.strokeStyle = '#eadfc8';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(rim.boardX - 14, 158);
+          ctx.lineTo(rim.right - 8, 158);
+          ctx.stroke();
+          const L = rim.left,
+            R = rim.right,
+            C = (L + R) / 2,
+            Y = rim.y;
+          ctx.fillStyle = '#df8551';
+          ctx.beginPath();
+          ctx.ellipse(C, Y + 1, (R - L) / 2, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#d9774a';
+          ctx.beginPath();
+          ctx.ellipse(C, Y - 2, (R - L) / 2 - 12, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#f8eddb';
+          ctx.lineWidth = 1.7;
+          ctx.globalAlpha = 0.92;
+          const bottom = Y + 59,
+            half = 19,
+            n = 8;
+          for (let i = 0; i <= n; i++) {
+            const t = i / n,
+              x = L + 8 + (R - L - 16) * t,
+              foot = C - half + 2 * half * t;
+            ctx.beginPath();
+            ctx.moveTo(x, Y + 3);
+            ctx.quadraticCurveTo(C + (x - C) * 0.8, bottom - 16, foot, bottom);
+            ctx.stroke();
+          }
+          for (let j = 1; j <= 3; j++) {
+            const t = j / 4,
+              y = Y + 3 + (bottom - Y - 3) * t,
+              w = (R - L) / 2 - 8 - ((R - L) / 2 - 8 - half) * t;
+            ctx.beginPath();
+            ctx.moveTo(C - w, y);
+            ctx.quadraticCurveTo(C, y + 5, C + w, y);
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = '#f1724c';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.ellipse(C, Y, (R - L) / 2, 8, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        function drawBall(x, y, r = 16, spin = 0) {
+          const g = ctx.createRadialGradient(x - 5, y - 6, 2, x, y, r);
+          g.addColorStop(0, '#ffc37a');
+          g.addColorStop(1, '#e96832');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(spin);
+          ctx.strokeStyle = '#713b2d';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, r, -1.25, 1.25);
+          ctx.moveTo(-r + 2, -5);
+          ctx.quadraticCurveTo(0, 0, r - 2, 5);
+          ctx.moveTo(-7, -r + 2);
+          ctx.quadraticCurveTo(0, 0, 7, r - 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        function draw() {
+          background();
+          player();
+          for (const ball of balls) {
+            if (ball.t < 0.94) {
+              for (let i = 3; i >= 1; i--) {
+                const t = Math.max(0, ball.t - i * 0.022),
+                  x = start.x + ball.vx * t,
+                  y = start.y + ball.vy * t + 0.5 * gravity * t * t;
+                ctx.globalAlpha = 0.12 * i;
+                ctx.fillStyle = ball.clean ? '#c9f36a' : '#ffad69';
+                ctx.beginPath();
+                ctx.arc(x, y, 8 - i, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.globalAlpha = 1;
+              drawBall(ball.x, ball.y, 16, ball.t * 11);
+            }
+          }
+          hoop();
+          if (!balls.length && playing) drawBall(start.x, start.y, 16, performance.now() / 450);
+          for (const p of particles) {
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size * 1.6);
+          }
+          ctx.globalAlpha = 1;
+        }
+        function frame(now) {
+          const dt = Math.min((now - last) / 1000, 0.04) || 0;
+          last = now;
+          update(dt, now);
+          draw();
+          requestAnimationFrame(frame);
+        }
+        showHistory();
+        requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
 </html>
