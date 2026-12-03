@@ -1,14 +1,15 @@
 # Swish Street
 
-A self-contained basketball typing arcade game. Type NBA teams, players, moves, venues, and basketball moments to shoot. Each run lasts 45 seconds. The game avoids repeating prompts until you have worked through the full word bank.
+A self-contained basketball typing arcade game. Type NBA teams, players, moves, venues, and basketball moments to shoot. Choose a 30-second, 1-minute, or 2-minute run. The game avoids repeating prompts until you have worked through the full word bank.
 
 ## How to play
 
 1. Select a nickname if you want it shown on your local score history or in an online duel.
-2. Press **Step on Court** to begin a 45-second run.
-3. Type the basketball prompt shown in the letter tiles. Spaces are part of prompts; apostrophes can be typed with the regular apostrophe key. Correct letters light up as you type.
-4. Finish the prompt to shoot automatically. You do not need to press Enter. Press **Backspace** to fix a typo.
-5. Keep going until the buzzer. The player jumps and shoots on each completed word; each ball travels to the hoop and returns to the player's hand.
+2. Choose **30 SEC**, **1 MIN**, or **2 MIN**. Your choice is remembered in this browser.
+3. Press **Step on Court** to begin.
+4. Type the basketball prompt shown in the letter tiles. Spaces are part of prompts; apostrophes can be typed with the regular apostrophe key. Correct letters light up as you type.
+5. Finish the prompt to shoot automatically. You do not need to press Enter. Press **Backspace** to fix a typo.
+6. Keep going until the buzzer. The player jumps and shoots on each completed word; each ball travels to the hoop and returns to the player's hand.
 
 ### Scoring and stats
 

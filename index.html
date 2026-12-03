@@ -875,11 +875,6 @@
         background: #fffdf7;
         transform: translateY(-1px);
       }
-      .help-link {
-        display: inline-flex;
-        align-items: center;
-        text-decoration: none;
-      }
       .btn.primary {
         border-color: #d65f3a;
         background: #d65f3a;
@@ -952,6 +947,63 @@
         font-size: 9px;
         letter-spacing: 0.06em;
       }
+      .header-tools {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 14px;
+      }
+      .header-help {
+        display: inline-flex;
+        min-height: 38px;
+        align-items: center;
+        padding: 0 13px;
+        border: 1px solid #302f28;
+        border-radius: 5px;
+        background: #d65f3a;
+        color: #fffaf0;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+      }
+      .header-help:hover {
+        background: #bd4e2d;
+      }
+      .duration-picker {
+        margin: 16px auto 12px;
+      }
+      .duration-label {
+        margin-bottom: 7px;
+        color: #766f62;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+      }
+      .duration-options {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+      }
+      .duration-option {
+        min-width: 82px;
+        min-height: 40px;
+        padding: 8px 12px;
+        border: 1px solid #c6bdad;
+        border-radius: 5px;
+        background: #ebe5da;
+        color: #37362e;
+        cursor: pointer;
+        font: inherit;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+      .duration-option[aria-pressed='true'] {
+        border-color: #4d6c4f;
+        background: #4d6c4f;
+        color: #fffaf0;
+      }
       .music-credit {
         text-align: right;
       }
@@ -993,6 +1045,221 @@
           line-height: 1.7;
         }
       }
+      @media (max-width: 760px) {
+        body {
+          align-items: start;
+          padding: 12px;
+        }
+        .shell {
+          width: min(100%, 680px);
+        }
+        .topbar {
+          grid-template-columns: 1fr;
+          padding: 14px 12px;
+        }
+        .team {
+          display: none;
+        }
+        .scoreboard {
+          justify-content: space-evenly;
+        }
+        .court-wrap {
+          padding: 12px 12px 0;
+        }
+        .type-panel {
+          padding: 17px 18px 19px;
+        }
+        .bottom {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .status {
+          flex: 1 1 180px;
+        }
+        .modal {
+          position: fixed;
+          z-index: 10;
+          inset: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+        }
+        .card {
+          max-height: calc(100dvh - 20px);
+        }
+      }
+      @media (max-width: 480px) {
+        body {
+          padding: max(8px, env(safe-area-inset-top)) 8px 12px;
+        }
+        header {
+          align-items: center;
+          gap: 8px;
+        }
+        .brand {
+          gap: 8px;
+          font-size: 11px;
+        }
+        .brandmark {
+          width: 32px;
+          height: 32px;
+          font-size: 18px;
+        }
+        .brand .tag {
+          font-size: 8px;
+          letter-spacing: 0.07em;
+        }
+        .header-tools {
+          gap: 6px;
+        }
+        .header-tools > .tag {
+          max-width: 88px;
+          font-size: 7px;
+          line-height: 1.5;
+          text-align: right;
+        }
+        .header-help {
+          min-height: 40px;
+          padding: 0 9px;
+          font-size: 9px;
+        }
+        .game {
+          border-radius: 10px;
+        }
+        .topbar {
+          padding: 11px 5px;
+        }
+        .scoreboard {
+          gap: 3px;
+        }
+        .metric {
+          min-width: 0;
+          flex: 1;
+        }
+        .metric small {
+          font-size: 7px;
+          letter-spacing: 0.1em;
+        }
+        .metric strong {
+          font-size: 18px;
+        }
+        .divider {
+          height: 25px;
+        }
+        .court-wrap {
+          padding: 8px 7px 0;
+        }
+        .court-label {
+          top: 14px;
+          left: 14px;
+          padding: 5px 7px;
+          font-size: 7px;
+        }
+        .type-panel {
+          padding: 14px 9px 15px;
+        }
+        .word-row {
+          font-size: 8px;
+          letter-spacing: 0.08em;
+        }
+        .prompt {
+          gap: 3px;
+          min-height: 39px;
+          font-size: clamp(15px, 5vw, 23px);
+          letter-spacing: 0.025em;
+        }
+        .prompt .letter {
+          min-width: clamp(16px, 5vw, 22px);
+          height: 34px;
+          padding: 0 2px;
+          border-radius: 4px;
+        }
+        .type-input {
+          height: 50px;
+          font-size: 16px;
+          letter-spacing: 0.04em;
+        }
+        .type-help {
+          display: grid;
+          grid-template-columns: 1fr;
+          justify-content: start;
+          gap: 6px;
+          width: max-content;
+          max-width: 100%;
+          margin: 12px auto 0;
+        }
+        .bottom {
+          align-items: stretch;
+          padding: 11px 10px;
+        }
+        .status {
+          flex: 1 1 100%;
+          font-size: 10px;
+        }
+        .actions {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 6px;
+          width: 100%;
+        }
+        .actions .btn {
+          display: inline-flex;
+          min-height: 44px;
+          align-items: center;
+          justify-content: center;
+          padding: 6px 4px;
+          font-size: 8px;
+          white-space: nowrap;
+        }
+        .modal {
+          inset: max(8px, env(safe-area-inset-top)) 7px max(8px, env(safe-area-inset-bottom));
+        }
+        .card {
+          width: 100%;
+          max-height: calc(100dvh - 20px);
+          padding: 17px 13px;
+        }
+        .card h1 {
+          font-size: clamp(34px, 11vw, 48px);
+        }
+        .card p {
+          margin: 10px 0 14px;
+          font-size: 12px;
+        }
+        .profile {
+          flex-wrap: wrap;
+        }
+        .duration-options {
+          gap: 5px;
+        }
+        .duration-option {
+          min-width: 0;
+          min-height: 44px;
+          flex: 1;
+          padding: 7px 4px;
+          font-size: 9px;
+        }
+        .room-row {
+          gap: 6px;
+        }
+        .room-row input {
+          width: 100%;
+        }
+        .room-row .btn {
+          min-height: 40px;
+        }
+        .results {
+          gap: 5px;
+        }
+        .result {
+          padding: 8px 3px;
+        }
+        .result b {
+          font-size: 16px;
+        }
+        .footer {
+          padding: 0 4px;
+          font-size: 8px;
+          line-height: 1.5;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1005,7 +1272,17 @@
             <div class="tag">A small-court shooting game</div>
           </div>
         </div>
-        <div class="tag">45 SECONDS &nbsp;·&nbsp; NO REPEATS</div>
+        <div class="header-tools">
+          <div class="tag">NO REPEATS &nbsp;·&nbsp; PICK YOUR RUN</div>
+          <a
+            class="header-help"
+            href="https://github.com/javdwhite/free-throw-app#how-to-play"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open the Swish Street how-to-play guide"
+            >HELP</a
+          >
+        </div>
       </header>
       <section class="game" aria-label="Swish Street typing basketball game">
         <div class="topbar">
@@ -1013,7 +1290,7 @@
           <div class="scoreboard">
             <div class="metric"><small>POINTS</small><strong id="score">00</strong></div>
             <div class="divider"></div>
-            <div class="metric"><small>TIME</small><strong id="time">45</strong></div>
+            <div class="metric"><small>TIME</small><strong id="time">60</strong></div>
             <div class="divider"></div>
             <div class="metric"><small>STREAK</small><strong id="streak">0×</strong></div>
             <div class="divider"></div>
@@ -1032,11 +1309,11 @@
           <div class="court-label">CITY GYM &nbsp;·&nbsp; OPEN RUN</div>
           <div class="modal" id="modal">
             <div class="card">
-              <div class="eyebrow" id="eyebrow">ONE COURT. FORTY-FIVE SECONDS.</div>
+              <div class="eyebrow" id="eyebrow">ONE COURT. PICK YOUR RUN.</div>
               <h1 id="title">TYPE IT.<br />SWISH IT.</h1>
               <p id="copy">
-                NBA legends, teams, moves, and moments. Prompts do not repeat until the full word
-                bank has been used. Quick, typo-free words get the clean swish bonus.
+                Pick a 30-second, 1-minute, or 2-minute run. Type names, teams, moves, and moments.
+                Quick, typo-free words get the clean swish bonus.
               </p>
               <label class="profile"
                 ><span class="tag">NICKNAME</span
@@ -1046,6 +1323,20 @@
                   autocomplete="nickname"
                   placeholder="Court name"
               /></label>
+              <div class="duration-picker">
+                <div class="duration-label">CHOOSE YOUR RUN</div>
+                <div class="duration-options" role="group" aria-label="Run duration">
+                  <button class="duration-option" type="button" data-run-duration="30">
+                    30 SEC
+                  </button>
+                  <button class="duration-option" type="button" data-run-duration="60">
+                    1 MIN
+                  </button>
+                  <button class="duration-option" type="button" data-run-duration="120">
+                    2 MIN
+                  </button>
+                </div>
+              </div>
               <div id="resultStats"></div>
               <button class="btn primary" id="start">STEP ON COURT&nbsp; ↗</button>
               <div class="room-tools">
@@ -1101,14 +1392,6 @@
         <div class="bottom">
           <div class="status" id="status">Type a word to take your first shot.</div>
           <div class="actions">
-            <a
-              class="btn help-link"
-              href="https://github.com/javdwhite/free-throw-app#how-to-play"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open the Swish Street how-to-play guide"
-              >HELP ?</a
-            >
             <button class="btn" id="sound" aria-pressed="true">SFX ON ♪</button
             ><button class="btn" id="music" aria-pressed="false">MUSIC OFF ♫</button
             ><button class="btn" id="reset">MENU ↶</button>
@@ -1412,7 +1695,8 @@
           streak = 0,
           maxStreak = 0,
           swishes = 0,
-          time = 45,
+          time = 60,
+          runDuration = 60,
           last = performance.now(),
           balls = [],
           particles = [],
@@ -1438,6 +1722,26 @@
               localStorage.setItem(k, JSON.stringify(v));
             } catch {}
           };
+        const durationOptions = [...document.querySelectorAll('[data-run-duration]')];
+        const validDurations = [30, 60, 120];
+        function selectRunDuration(seconds) {
+          if (!validDurations.includes(seconds)) return;
+          runDuration = seconds;
+          durationOptions.forEach((button) => {
+            button.setAttribute(
+              'aria-pressed',
+              String(Number(button.dataset.runDuration) === seconds),
+            );
+          });
+          safeWrite('swishStreetDuration', seconds);
+        }
+        selectRunDuration(Number(safeRead('swishStreetDuration', 60)));
+        $('#time').textContent = String(runDuration).padStart(2, '0');
+        durationOptions.forEach((button) => {
+          button.addEventListener('click', () =>
+            selectRunDuration(Number(button.dataset.runDuration)),
+          );
+        });
         best = Number(safeRead('swishTypingBest', 0)) || 0;
         records = safeRead('swishStreetRuns', []);
         if (!Array.isArray(records)) records = [];
@@ -1544,12 +1848,13 @@
           input.disabled = true;
           input.value = '';
           $('#modal').classList.remove('off');
-          $('#eyebrow').textContent = 'ONE COURT. FORTY-FIVE SECONDS.';
+          $('#eyebrow').textContent = 'ONE COURT. PICK YOUR RUN.';
           $('#title').innerHTML = 'TYPE IT.<br>SWISH IT.';
           $('#copy').textContent =
-            'NBA legends, teams, moves, and moments. No repeated prompts in a run. Quick, typo-free words get the clean swish bonus.';
+            'Pick a 30-second, 1-minute, or 2-minute run. Type basketball names, teams, moves, and moments. Quick, typo-free words earn the clean swish bonus.';
           $('#resultStats').innerHTML = '';
           $('#start').textContent = 'STEP ON COURT  ↗';
+          $('#time').textContent = String(runDuration).padStart(2, '0');
           $('#status').textContent = 'Type a word to take your first shot.';
           showHistory();
         }
@@ -1563,7 +1868,7 @@
           streak = 0;
           maxStreak = 0;
           swishes = 0;
-          time = 45;
+          time = runDuration;
           deck = safeRead('swishStreetWordDeck', []);
           if (!Array.isArray(deck) || deck.some((w) => !uniqueWords.includes(w))) deck = [];
           if (!deck.length) deck = shuffled(uniqueWords);
@@ -1571,7 +1876,7 @@
           particles = [];
           if (statusTimeout) clearTimeout(statusTimeout);
           $('#score').textContent = '00';
-          $('#time').textContent = '45';
+          $('#time').textContent = String(runDuration).padStart(2, '0');
           $('#streak').textContent = '0×';
           $('#wpm').textContent = '0';
           $('#shots').textContent = '0';
