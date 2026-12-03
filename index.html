@@ -1170,8 +1170,11 @@
         function currentWpm() {
           return typingTimeMs > 0 ? Math.round(correctCharacters / 5 / (typingTimeMs / 60000)) : 0;
         }
+        function normalizeWord(text) {
+          return text.toLowerCase().replace(/[’‘ʼ＇]/g, "'");
+        }
         function renderPrompt() {
-          const typed = input.value.toLowerCase();
+          const typed = normalizeWord(input.value);
           $('#prompt').innerHTML = [...word]
             .map(
               (ch, i) =>
@@ -1187,7 +1190,7 @@
         }
         function nextWord() {
           if (!deck.length) deck = shuffled(uniqueWords);
-          word = deck.pop().toLowerCase();
+          word = normalizeWord(deck.pop());
           safeWrite('swishStreetWordDeck', deck);
           $('#wordNo').textContent = String(wordsCompleted + 1).padStart(2, '0');
           input.value = '';
@@ -1411,7 +1414,7 @@
         });
         input.addEventListener('input', () => {
           if (!playing) return;
-          let value = input.value.toLowerCase();
+          let value = normalizeWord(input.value);
           if (value.length && !activeWordAt) activeWordAt = performance.now();
           const fits = value.length <= word.length && [...value].every((ch, i) => ch === word[i]);
           if (!fits) {
@@ -1420,7 +1423,7 @@
             input.classList.add('error');
             beep(170, 0.06);
             setTimeout(() => input.classList.remove('error'), 280);
-            value = input.value.toLowerCase();
+            value = normalizeWord(input.value);
           } else if (input.value !== value) input.value = value;
           renderPrompt();
           if (value === word) {
