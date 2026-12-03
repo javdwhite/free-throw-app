@@ -20,7 +20,7 @@ A self-contained basketball typing arcade game. Type NBA teams, players, moves, 
 
 ### Sound, music, and saved runs
 
-- Use **SFX** to toggle sound effects and **Music** to toggle the included soundtrack.
+- Music is on by default and starts when you press **Step on Court**. Browsers require that first click before they allow audio playback. Use **Music** to toggle it off or back on; use **SFX** to toggle sound effects.
 - Recent runs and your personal best are saved in this browser on this device. They do not sync to other devices.
 - Select **Help** in the game controls to open this guide.
 

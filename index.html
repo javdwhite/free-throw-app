@@ -1397,7 +1397,7 @@
           <div class="status" id="status">Type a word to take your first shot.</div>
           <div class="actions">
             <button class="btn" id="sound" aria-pressed="true">SFX ON ♪</button
-            ><button class="btn" id="music" aria-pressed="false">MUSIC OFF ♫</button
+            ><button class="btn" id="music" aria-pressed="true">MUSIC ON ♫</button
             ><button class="btn" id="reset">MENU ↶</button>
           </div>
         </div>
@@ -1706,7 +1706,7 @@
           particles = [],
           shotAnimationAt = -Infinity,
           soundOn = true,
-          musicOn = false,
+          musicOn = true,
           audio = null,
           statusTimeout = 0,
           best = 0,
