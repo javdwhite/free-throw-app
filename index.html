@@ -1848,7 +1848,14 @@
                 ' WPM</div>'
               : '');
         }
+        function resetMusic() {
+          track.pause();
+          try {
+            track.currentTime = 0;
+          } catch {}
+        }
         function showHome() {
+          resetMusic();
           playing = false;
           input.disabled = true;
           input.value = '';
@@ -1895,7 +1902,10 @@
           last = performance.now();
           nextWord();
           input.focus({ preventScroll: true });
-          if (musicOn) track.play().catch(() => {});
+          if (musicOn) {
+            resetMusic();
+            track.play().catch(() => {});
+          }
         }
         $('#start').addEventListener('click', begin);
         $('#reset').addEventListener('click', showHome);
@@ -2140,6 +2150,7 @@
         function finish(now = performance.now()) {
           if (!playing) return;
           playing = false;
+          resetMusic();
           input.disabled = true;
           const rec = {
             date: new Date().toLocaleDateString(),
