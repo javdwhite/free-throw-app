@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Swish Street basketball mark</title>
+  <circle cx="32" cy="32" r="28" fill="#d65f3a" stroke="#302f28" stroke-width="4" />
+  <g fill="none" stroke="#fff4df" stroke-linecap="round" stroke-width="3.5">
+    <path d="M8 25c11 9 37 9 48 0" />
+    <path d="M8 39c11-9 37-9 48 0" />
+    <path d="M27 5c-8 14-8 40 0 54" />
+    <path d="M37 5c8 14 8 40 0 54" />
+  </g>
+</svg>
