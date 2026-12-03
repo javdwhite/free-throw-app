@@ -701,18 +701,306 @@
         }
       }
     </style>
+    <style>
+      :root {
+        --ink: #282820;
+        --muted: #766f62;
+        --lime: #dce87a;
+        --orange: #d65f3a;
+        --line: rgba(40, 40, 32, 0.16);
+        color-scheme: light;
+      }
+      body {
+        background-color: #ece7dd;
+        background-image:
+          linear-gradient(rgba(55, 54, 43, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(55, 54, 43, 0.035) 1px, transparent 1px);
+        background-size: 28px 28px;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .shell {
+        width: min(1100px, 100%);
+      }
+      header {
+        margin-bottom: 13px;
+        padding: 0 3px;
+      }
+      .brand {
+        font-size: 14px;
+        letter-spacing: 0.08em;
+      }
+      .brandmark {
+        border-radius: 50%;
+        background: var(--orange);
+        color: #fff5e7;
+        box-shadow: none;
+        font-family: Georgia, serif;
+        font-style: italic;
+      }
+      .tag {
+        color: #827a6e;
+        letter-spacing: 0.11em;
+      }
+      .game {
+        border: 2px solid #302f28;
+        border-radius: 14px;
+        background: #f4f0e7;
+        box-shadow: 8px 8px 0 rgba(48, 47, 40, 0.13);
+      }
+      .topbar {
+        min-height: 90px;
+        background: #292a24;
+        color: #f4f0e7;
+        border-bottom: 0;
+      }
+      .team {
+        color: #c9c2b5;
+        letter-spacing: 0.12em;
+      }
+      .team span {
+        color: var(--orange) !important;
+      }
+      .metric {
+        min-width: 68px;
+      }
+      .metric small {
+        color: #aaa394;
+      }
+      .metric strong {
+        color: #fff7e9;
+        font-family: Georgia, serif;
+        font-weight: 500;
+      }
+      .divider {
+        background: #ffffff24;
+      }
+      .court-wrap {
+        padding: 18px 20px 0;
+        background: #d1c8b5;
+      }
+      canvas {
+        border: 2px solid #51483a;
+        border-radius: 9px;
+        box-shadow: 0 4px 0 rgba(66, 56, 41, 0.14);
+      }
+      .court-label {
+        top: 30px;
+        left: 34px;
+        border: 0;
+        border-radius: 4px;
+        background: #292a24;
+        color: #fff7e9;
+        letter-spacing: 0.11em;
+      }
+      .type-panel {
+        padding: 21px 26px 22px;
+        background: #f4f0e7;
+        border-top: 1px solid #302f2822;
+      }
+      .word-row {
+        color: #7c7568;
+      }
+      .word-row strong {
+        color: #bb4c2c;
+      }
+      .prompt {
+        gap: 5px;
+        letter-spacing: 0.055em;
+      }
+      .prompt .letter {
+        color: #726b5e;
+        background: #e9e3d7;
+        border: 1px solid #d4cbbb;
+        border-radius: 6px;
+        box-shadow: 0 2px 0 #d1c8b8;
+      }
+      .prompt .letter.done {
+        color: #fffaf0;
+        background: #4d6c4f;
+        border-color: #4d6c4f;
+        box-shadow: 0 2px 0 #354c37;
+      }
+      .prompt .letter.next {
+        color: #282820;
+        border-color: #d65f3a;
+        box-shadow: 0 2px 0 #d65f3a;
+      }
+      .type-input {
+        background: #fffdf7;
+        border: 2px solid #d1c8b8;
+        border-radius: 7px;
+        color: #282820;
+        box-shadow: 0 3px 0 #ded7ca;
+      }
+      .type-input::placeholder {
+        color: #a49a89;
+      }
+      .type-input:focus {
+        border-color: #4d6c4f;
+        box-shadow:
+          0 0 0 3px #4d6c4f1c,
+          0 3px 0 #ded7ca;
+      }
+      .type-input.error {
+        border-color: #d65f3a;
+        box-shadow: 0 0 0 3px #d65f3a22;
+      }
+      .type-help {
+        color: #827a6e;
+      }
+      .type-help b {
+        color: #3a3930;
+      }
+      .bottom {
+        min-height: 66px;
+        padding: 13px 22px;
+        background: #e9e3d7;
+        border-top: 1px solid #302f2818;
+      }
+      .status {
+        color: #766f62;
+      }
+      .status b {
+        color: #4d6c4f;
+      }
+      .btn {
+        border: 1px solid #c6bdad;
+        border-radius: 6px;
+        background: #f8f4eb;
+        color: #37362e;
+        letter-spacing: 0.04em;
+      }
+      .btn:hover {
+        background: #fffdf7;
+        transform: translateY(-1px);
+      }
+      .btn.primary {
+        border-color: #d65f3a;
+        background: #d65f3a;
+        color: #fffaf0;
+      }
+      .btn.primary:hover {
+        background: #bd4e2d;
+      }
+      .modal {
+        background: rgba(34, 34, 29, 0.48);
+        backdrop-filter: blur(2px);
+      }
+      .card {
+        border: 2px solid #302f28;
+        border-radius: 12px;
+        background: #f4f0e7;
+        color: #282820;
+        box-shadow: 6px 6px 0 rgba(35, 34, 29, 0.22);
+      }
+      .eyebrow {
+        color: #4d6c4f;
+        letter-spacing: 0.16em;
+      }
+      .card h1 {
+        color: #282820;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 700;
+      }
+      .card p {
+        color: #716a5e;
+      }
+      .profile input,
+      .room-row input {
+        border-color: #d0c7b8;
+        border-radius: 6px;
+        background: #fffdf7;
+        color: #282820;
+      }
+      .room-tools {
+        border-color: #302f2820;
+      }
+      .history {
+        color: #716a5e;
+      }
+      .history strong,
+      .result b {
+        color: #4d6c4f;
+      }
+      .result {
+        border: 1px solid #dfd8ca;
+        border-radius: 6px;
+        background: #ebe5da;
+      }
+      .result small {
+        color: #766f62;
+      }
+      .opponent {
+        color: #4d6c4f;
+      }
+      .online-score {
+        background: #4d6c4f;
+        color: #fffaf0;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        color: #716a5e;
+        font-size: 9px;
+        letter-spacing: 0.06em;
+      }
+      .music-credit {
+        text-align: right;
+      }
+      .music-credit a {
+        color: #9b452b;
+        text-underline-offset: 2px;
+      }
+      @media (max-width: 620px) {
+        header {
+          gap: 8px;
+        }
+        header > .tag {
+          max-width: 112px;
+          text-align: right;
+        }
+        .topbar {
+          background: #292a24;
+        }
+        .court-wrap {
+          padding: 10px 9px 0;
+        }
+        .type-panel {
+          padding: 16px 12px 17px;
+        }
+        .bottom {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .footer {
+          flex-direction: column;
+          text-align: center;
+        }
+        .music-credit {
+          text-align: center;
+          line-height: 1.7;
+        }
+      }
+    </style>
   </head>
   <body>
     <main class="shell">
       <header>
         <div class="brand">
-          <div class="brandmark">↗</div>
+          <div class="brandmark">S</div>
           <div>
             SWISH STREET
-            <div class="tag">Neighborhood shooting club</div>
+            <div class="tag">A small-court shooting game</div>
           </div>
         </div>
-        <div class="tag">TYPE &nbsp;·&nbsp; RELEASE &nbsp;·&nbsp; SWISH</div>
+        <div class="tag">45 SECONDS &nbsp;·&nbsp; NO REPEATS</div>
       </header>
       <section class="game" aria-label="Swish Street typing basketball game">
         <div class="topbar">
@@ -815,10 +1103,23 @@
         </div>
       </section>
       <div class="footer">
-        MADE FOR THE LOVE OF THE GAME &nbsp; ✳ &nbsp; MUSIC WORKS OFFLINE · DUELS NEED INTERNET
+        <span>MADE FOR THE LOVE OF THE GAME · DUELS NEED INTERNET</span>
+        <span class="music-credit">
+          MUSIC: “M4ke4RunF0rOn3Gr4m” BY DRAINWANDERER ·
+          <a
+            href="https://freemusicarchive.org/music/drainwanderer/contact"
+            target="_blank"
+            rel="noreferrer"
+            >FREE MUSIC ARCHIVE</a
+          >
+          ·
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer"
+            >CC BY</a
+          >
+        </span>
       </div>
     </main>
-    <audio id="track" src="funked-up.mp3" loop preload="none"></audio>
+    <audio id="track" src="M4ke4RunF0rOn3Gr4m.mp3" loop preload="none"></audio>
     <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
     <script>
       (() => {
@@ -832,7 +1133,7 @@
           H = 440,
           floor = 365,
           gravity = 1250,
-          start = { x: 178, y: 322 },
+          start = { x: 344, y: 237 },
           rim = { left: 686, right: 770, y: 190, boardX: 792 };
         const words = [
           'Atlanta Hawks',
@@ -1102,6 +1403,7 @@
           last = performance.now(),
           balls = [],
           particles = [],
+          shotAnimationAt = -Infinity,
           soundOn = true,
           musicOn = false,
           audio = null,
@@ -1469,11 +1771,22 @@
             });
         }
         function takeShot(clean) {
+          shotAnimationAt = performance.now();
           const vx = 850,
             dx = (rim.left + rim.right) / 2 - start.x,
             flight = dx / vx,
             vy = (rim.y - start.y - 0.5 * gravity * flight * flight) / flight;
-          balls.push({ x: start.x, y: start.y, vx, vy, t: 0, flight, clean, scored: false });
+          balls.push({
+            x: start.x,
+            y: start.y,
+            vx,
+            vy,
+            t: 0,
+            flight,
+            returnDuration: 0.34,
+            clean,
+            scored: false,
+          });
           $('#status').innerHTML = clean
             ? '<b>PERFECT RELEASE.</b> &nbsp; Here comes the swish!'
             : '<b>SHOT UP.</b> &nbsp; Keep the words coming!';
@@ -1544,11 +1857,19 @@
           }
           for (const ball of balls) {
             ball.t += dt;
-            ball.x = start.x + ball.vx * ball.t;
-            ball.y = start.y + ball.vy * ball.t + 0.5 * gravity * ball.t * ball.t;
+            if (ball.t < ball.flight) {
+              ball.x = start.x + ball.vx * ball.t;
+              ball.y = start.y + ball.vy * ball.t + 0.5 * gravity * ball.t * ball.t;
+            } else {
+              const progress = Math.min((ball.t - ball.flight) / ball.returnDuration, 1);
+              const ease = progress * progress * (3 - 2 * progress);
+              const hoopCenter = (rim.left + rim.right) / 2;
+              ball.x = hoopCenter + (start.x - hoopCenter) * ease;
+              ball.y = rim.y + (start.y - rim.y) * ease - Math.sin(progress * Math.PI) * 24;
+            }
             if (!ball.scored && ball.t >= ball.flight) scoreBall(ball);
           }
-          balls = balls.filter((b) => b.t < 0.98);
+          balls = balls.filter((b) => b.t < b.flight + b.returnDuration);
           if (playing && time <= 0 && balls.length === 0) finish(now);
           for (const p of particles) {
             p.x += p.vx * dt;
@@ -1617,9 +1938,25 @@
           ctx.stroke();
           ctx.globalAlpha = 1;
         }
-        function player() {
+        function player(now = performance.now()) {
           const x = 300,
-            y = floor;
+            elapsed = (now - shotAnimationAt) / 1000,
+            armRaise =
+              elapsed < 0
+                ? 0
+                : elapsed < 0.16
+                  ? elapsed / 0.16
+                  : elapsed < 0.48
+                    ? 1
+                    : Math.max(0, 1 - (elapsed - 0.48) / 0.2),
+            jump = elapsed >= 0 && elapsed < 0.56 ? Math.sin((elapsed / 0.56) * Math.PI) * 18 : 0,
+            y = floor - jump,
+            guideHandX = x - 35 - armRaise * 4,
+            guideHandY = y - 115 - armRaise * 52,
+            elbowX = x + 27 + armRaise * 7,
+            elbowY = y - 133 - armRaise * 28,
+            shootingHandX = x + 44 + armRaise * 9,
+            shootingHandY = y - 128 - armRaise * 66;
           ctx.fillStyle = '#203a30';
           ctx.beginPath();
           ctx.ellipse(x, y + 1, 28, 6, 0, 0, Math.PI * 2);
@@ -1650,10 +1987,10 @@
           ctx.beginPath();
           ctx.moveTo(x - 8, y - 151);
           ctx.lineTo(x - 32, y - 132);
-          ctx.lineTo(x - 35, y - 115);
+          ctx.lineTo(guideHandX, guideHandY);
           ctx.moveTo(x + 6, y - 156);
-          ctx.lineTo(x + 27, y - 133);
-          ctx.lineTo(x + 44, y - 128);
+          ctx.lineTo(elbowX, elbowY);
+          ctx.lineTo(shootingHandX, shootingHandY);
           ctx.stroke();
         }
         function hoop() {
@@ -1743,9 +2080,10 @@
         }
         function draw() {
           background();
-          player();
+          const now = performance.now();
+          player(now);
           for (const ball of balls) {
-            if (ball.t < 0.94) {
+            if (ball.t < ball.flight) {
               for (let i = 3; i >= 1; i--) {
                 const t = Math.max(0, ball.t - i * 0.022),
                   x = start.x + ball.vx * t,
@@ -1757,11 +2095,11 @@
                 ctx.fill();
               }
               ctx.globalAlpha = 1;
-              drawBall(ball.x, ball.y, 16, ball.t * 11);
             }
+            drawBall(ball.x, ball.y, 16, ball.t * 11);
           }
           hoop();
-          if (!balls.length && playing) drawBall(start.x, start.y, 16, performance.now() / 450);
+          if (!balls.length) drawBall(start.x, start.y, 16, now / 450);
           for (const p of particles) {
             ctx.globalAlpha = p.life;
             ctx.fillStyle = p.color;

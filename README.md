@@ -12,7 +12,9 @@ WPM uses the conventional five characters per word. Its clock starts on the firs
 
 ## Music
 
-Optional local background music is included as `funked-up.mp3`, so it can play without a network connection. **“Funked Up” by Joth** is dedicated to the public domain under CC0; attribution is optional and appreciated. [Original OpenGameArt listing](https://opengameart.org/content/funked-up).
+Optional local background music is included as `M4ke4RunF0rOn3Gr4m.mp3`, so it can play without a network connection. **“M4ke4RunF0rOn3Gr4m” by DrainWanderer** is from the [Free Music Archive](https://freemusicarchive.org/music/drainwanderer/contact) and is used under the **CC BY** license. Please credit the song title, artist, source, and license when sharing or adapting the track. [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/).
+
+Each completed prompt triggers a jump-shot animation. The ball arcs to the rim, scores, then returns to the shooter’s hand.
 
 ## Online duels
 
